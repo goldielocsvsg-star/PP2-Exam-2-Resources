@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🩸 Coagulation & Clotting Drugs — Interactive Mastery</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #050510;
+  --bg-glass: rgba(15, 15, 40, 0.7);
+  --bg-card: rgba(20, 20, 55, 0.6);
+  --bg-card-solid: #12122e;
+  --border-glass: rgba(255,255,255,0.08);
+  --text: #eef0ff;
+  --text-dim: #8b8db0;
+  --neon-red: #ff3366;
+  --neon-blue: #4d7cff;
+  --neon-purple: #a855f7;
+  --neon-green: #22d3a7;
+  --neon-amber: #ffb347;
+  --neon-cyan: #06d6f2;
+  --neon-pink: #f472b6;
+  --neon-lime: #a3e635;
+  --glow-red: 0 0 25px rgba(255,51,102,0.35);
+  --glow-blue: 0 0 25px rgba(77,124,255,0.35);
+  --glow-green: 0 0 25px rgba(34,211,167,0.35);
+  --radius: 18px;
+  --radius-sm: 12px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Ambient background orbs */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 0;
+}
+.orb-1 { width:600px; height:600px; background:var(--neon-red); top:-200px; left:-100px; animation: orbFloat 20s ease-in-out infinite; }
+.orb-2 { width:500px; height:500px; background:var(--neon-blue); bottom:-150px; right:-100px; animation: orbFloat 25s ease-in-out infinite reverse; }
+.orb-3 { width:400px; height:400px; background:var(--neon-purple); top:40%; left:50%; animation: orbFloat 18s ease-in-out infinite 5s; }
+
+@keyframes orbFloat {
+  0%,100% { transform: translate(0,0) scale(1); }
+  33% { transform: translate(40px,-30px) scale(1.05); }
+  66% { transform: translate(-30px,40px) scale(0.95); }
+}
+
+/* ===== LAYOUT ===== */
+.app-shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ===== TOP BAR ===== */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-glass);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.top-bar .logo {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.top-bar .logo span {
+  background: linear-gradient(135deg, var(--neon-red), var(--neon-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.xp-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.xp-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--neon-amber);
+}
+
+.xp-bar {
+  width: 180px;
+  height: 10px;
+  background: rgba(255,179,71,0.15);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.xp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-amber), var(--neon-lime));
+  border-radius: 10px;
+  transition: width 0.6s cubic-bezier(.4,0,.2,1);
+  position: relative;
+}
+
+.xp-fill::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: xpShine 2.5s infinite;
+}
+
+@keyframes xpShine { 0%{transform:translateX(-100%)} 100%{transform:translateX(100%)} }
+
+.streak-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--neon-red);
+  background: rgba(255,51,102,0.1);
+  border: 1px solid rgba(255,51,102,0.25);
+  border-radius: 20px;
+  padding: 5px 14px;
+}
+
+/* ===== MODE SWITCHER (horizontal tabs below top bar) ===== */
+.mode-bar {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px 20px;
+  flex-wrap: wrap;
+}
+
+.mode-btn {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid var(--border-glass);
+  color: var(--text-dim);
+  border-radius: 30px;
+  padding: 10px 22px;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.mode-btn:hover { border-color: var(--neon-blue); color: var(--text); }
+.mode-btn.active {
+  background: linear-gradient(135deg, rgba(77,124,255,0.2), rgba(168,85,247,0.2));
+  border-color: var(--neon-blue);
+  color: white;
+  box-shadow: var(--glow-blue);
+}
+
+/* ===== DRUG CATEGORY PILLS ===== */
+.pill-bar {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 20px 16px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.1);
+  color: var(--text-dim);
+  border-radius: 20px;
+  padding: 5px 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.pill:hover { border-color: var(--neon-green); color: var(--text); }
+.pill.active { background: var(--neon-green); color: var(--bg); border-color: var(--neon-green); }
+
+/* ===== VIEWS ===== */
+.panel { display:none; padding: 10px 20px 40px; max-width: 1300px; margin: 0 auto; width: 100%; }
+.panel.active { display: block; }
+
+/* ===== EXPLORE VIEW — HORIZONTAL SCROLL CAROUSEL ===== */
+.carousel-section {
+  margin-bottom: 36px;
+}
+
+.carousel-section .section-title {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  padding-left: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 8px 4px 16px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.carousel-track::-webkit-scrollbar { height: 6px; }
+.carousel-track::-webkit-scrollbar-track { background: transparent; }
+.carousel-track::-webkit-scrollbar-thumb { background: rgba(168,85,247,0.3); border-radius: 3px; }
+
+/* Drug explore cards */
+.drug-tile {
+  flex: 0 0 310px;
+  scroll-snap-align: start;
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+  position: relative;
+}
+
+.drug-tile:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--glow-blue);
+}
+
+.drug-tile .tile-header {
+  padding: 20px 20px 14px;
+  position: relative;
+}
+
+.drug-tile .tile-header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+}
+
+.drug-tile .tile-icon {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.drug-tile .tile-name {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.drug-tile .tile-class {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+.drug-tile .tile-body {
+  padding: 0 20px 20px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(.4,0,.2,1), padding 0.3s;
+}
+
+.drug-tile.expanded .tile-body {
+  max-height: 600px;
+  padding: 0 20px 24px;
+}
+
+.tile-body .detail-block {
+  margin-bottom: 10px;
+}
+
+.tile-body .detail-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.label-moa { color: var(--neon-blue); }
+.label-indication { color: var(--neon-green); }
+.label-adverse { color: var(--neon-red); }
+.label-expected { color: var(--neon-lime); }
+.label-nursing { color: var(--neon-amber); }
+
+.tile-body .detail-text {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+.tile-body .adverse-badge {
+  display: inline-block;
+  background: rgba(255,51,102,0.12);
+  color: var(--neon-red);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 8px;
+  margin: 2px;
+}
+
+.tile-body .nursing-highlight {
+  color: var(--neon-amber);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.tile-body .antidote-box {
+  margin-top: 8px;
+  background: rgba(34,211,167,0.08);
+  border: 1px solid rgba(34,211,167,0.2);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.antidote-box .antidote-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--neon-green);
+  font-weight: 700;
+}
+
+.antidote-box .antidote-name {
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  color: var(--neon-green);
+}
+
+.tile-expand-hint {
+  text-align: center;
+  padding: 10px;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  border-top: 1px solid var(--border-glass);
+}
+
+.drug-tile.expanded .tile-expand-hint { display: none; }
+
+/* Color top bar per category */
+.cat-anticoag .tile-header::before { background: linear-gradient(90deg, var(--neon-red), var(--neon-purple)); }
+.cat-lmwh .tile-header::before { background: linear-gradient(90deg, var(--neon-pink), var(--neon-red)); }
+.cat-vka .tile-header::before { background: linear-gradient(90deg, var(--neon-purple), var(--neon-blue)); }
+.cat-doac .tile-header::before { background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan)); }
+.cat-dti .tile-header::before { background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green)); }
+.cat-antiplatelet .tile-header::before { background: linear-gradient(90deg, var(--neon-amber), var(--neon-red)); }
+.cat-thrombolytic .tile-header::before { background: linear-gradient(90deg, var(--neon-lime), var(--neon-green)); }
+.cat-antidote .tile-header::before { background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan)); }
+
+/* Mastery check on tiles */
+.tile-mastery {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.15);
+  background: rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  z-index: 5;
+}
+
+.tile-mastery:hover { border-color: var(--neon-green); }
+.tile-mastery.done { background: var(--neon-green); border-color: var(--neon-green); }
+
+/* ===== BATTLE QUIZ ===== */
+.battle-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.battle-title {
+  text-align: center;
+  font-family: 'Sora', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--neon-red), var(--neon-amber));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 6px;
+}
+
+.battle-sub {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+
+.battle-progress {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.bp-dot {
+  width: 28px;
+  height: 6px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.1);
+  transition: background 0.3s;
+}
+
+.bp-dot.correct { background: var(--neon-green); box-shadow: 0 0 8px rgba(34,211,167,0.4); }
+.bp-dot.wrong { background: var(--neon-red); box-shadow: 0 0 8px rgba(255,51,102,0.4); }
+.bp-dot.current { background: var(--neon-blue); box-shadow: 0 0 8px rgba(77,124,255,0.4); }
+
+.battle-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius);
+  padding: 32px;
+  animation: slideUp 0.35s ease-out;
+}
+
+@keyframes slideUp {
+  from { opacity:0; transform:translateY(20px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.battle-q {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.battle-opts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media(max-width:600px) { .battle-opts { grid-template-columns: 1fr; } }
+
+.battle-opt {
+  background: rgba(255,255,255,0.03);
+  border: 2px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.25s;
+  text-align: left;
+}
+
+.battle-opt:hover:not(.locked) {
+  border-color: var(--neon-blue);
+  background: rgba(77,124,255,0.08);
+}
+
+.battle-opt.correct-pick {
+  border-color: var(--neon-green);
+  background: rgba(34,211,167,0.12);
+  color: var(--neon-green);
+}
+
+.battle-opt.wrong-pick {
+  border-color: var(--neon-red);
+  background: rgba(255,51,102,0.1);
+  color: var(--neon-red);
+}
+
+.battle-opt.locked { cursor: default; opacity: 0.5; }
+.battle-opt.locked.correct-pick { opacity: 1; }
+
+.battle-explain {
+  display: none;
+  margin-top: 18px;
+  padding: 16px;
+  background: rgba(34,211,167,0.06);
+  border-left: 4px solid var(--neon-green);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.88rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+.battle-explain.show { display: block; animation: slideUp 0.3s; }
+
+/* Battle results */
+.battle-results {
+  text-align: center;
+  padding: 40px 20px;
+  animation: slideUp 0.4s;
+}
+
+.result-score {
+  font-family: 'Sora', sans-serif;
+  font-size: 4.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.result-msg {
+  font-size: 1.15rem;
+  color: var(--text-dim);
+  margin-top: 10px;
+}
+
+.result-btn {
+  display: inline-block;
+  margin-top: 24px;
+  background: linear-gradient(135deg, var(--neon-red), var(--neon-purple));
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 36px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.result-btn:hover { transform:translateY(-3px); box-shadow: var(--glow-red); }
+
+/* ===== FILL-IN-THE-BLANK ===== */
+.fill-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.fill-title {
+  text-align: center;
+  font-family: 'Sora', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 20px;
+}
+
+.fill-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-bottom: 14px;
+  animation: slideUp 0.3s ease-out;
+}
+
+.fill-prompt {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.fill-blank {
+  display: inline-block;
+  min-width: 140px;
+  border-bottom: 2.5px dashed var(--neon-cyan);
+  padding: 2px 8px;
+  margin: 0 4px;
+  color: var(--neon-cyan);
+  font-weight: 700;
+  transition: all 0.3s;
+}
+
+.fill-blank.revealed {
+  border-bottom-style: solid;
+  border-color: var(--neon-green);
+  color: var(--neon-green);
+}
+
+.fill-input-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.fill-input {
+  flex: 1;
+  background: rgba(255,255,255,0.04);
+  border: 2px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.fill-input:focus { border-color: var(--neon-cyan); }
+.fill-input::placeholder { color: var(--text-dim); }
+
+.fill-check-btn {
+  background: var(--neon-cyan);
+  color: var(--bg);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 12px 20px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.fill-check-btn:hover { transform: scale(1.05); }
+
+.fill-feedback {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: none;
+}
+
+.fill-feedback.show { display: block; animation: slideUp 0.25s; }
+.fill-feedback.correct { color: var(--neon-green); }
+.fill-feedback.wrong { color: var(--neon-red); }
+
+.fill-nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.fill-nav-btn {
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-green));
+  color: var(--bg);
+  border: none;
+  border-radius: 30px;
+  padding: 12px 30px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.fill-nav-btn:hover { transform:translateY(-2px); box-shadow: var(--glow-green); }
+
+/* ===== QUICK REFERENCE TABLE ===== */
+.ref-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-glass);
+}
+
+.ref-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.ref-table thead th {
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+  color: white;
+  padding: 14px 16px;
+  text-align: left;
+  font-family: 'Sora', sans-serif;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  white-space: nowrap;
+}
+
+.ref-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  color: var(--text-dim);
+  vertical-align: top;
+}
+
+.ref-table tr:hover { background: rgba(77,124,255,0.06); }
+
+.ref-table .name-cell {
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.ref-table .danger-text { color: var(--neon-red); font-weight: 700; }
+.ref-table .antidote-text { color: var(--neon-green); font-weight: 700; }
+.ref-table .lab-text { color: var(--neon-cyan); font-weight: 700; }
+
+/* ===== CHEAT SHEET ===== */
+.cheat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.cheat-block {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius);
+  padding: 22px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cheat-block:hover { transform: translateY(-4px); box-shadow: var(--glow-blue); }
+
+.cheat-block h3 {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.cheat-line {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+  margin-bottom: 5px;
+  padding-left: 16px;
+  position: relative;
+}
+
+.cheat-line::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--neon-purple);
+  font-weight: 700;
+}
+
+.cheat-line strong { color: var(--neon-amber); }
+.cheat-line .red { color: var(--neon-red); font-weight: 700; }
+.cheat-line .green { color: var(--neon-green); font-weight: 700; }
+.cheat-line .cyan { color: var(--neon-cyan); font-weight: 700; }
+
+/* ===== CONFETTI ===== */
+.confetti {
+  position: fixed;
+  width: 10px; height: 10px;
+  border-radius: 2px;
+  z-index: 9999;
+  pointer-events: none;
+  animation: confettiFall 1.2s ease-out forwards;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0); opacity:1; }
+  100% { transform: translateY(-250px) rotate(720deg); opacity:0; }
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width:7px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:rgba(168,85,247,0.25); border-radius:4px; }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px) {
+  .top-bar { padding:12px 16px; flex-wrap:wrap; gap:10px; }
+  .xp-bar { width:120px; }
+  .drug-tile { flex: 0 0 280px; }
+  .cheat-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<div class="app-shell">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="logo">🩸 <span>Clotting Drug Mastery</span></div>
+    <div class="xp-bar-wrap">
+      <span class="xp-label" id="xp-label">XP: 0 / 130</span>
+      <div class="xp-bar"><div class="xp-fill" id="xp-fill" style="width:0%"></div></div>
+    </div>
+    <div class="streak-badge">🔥 <span id="streak-num">0</span></div>
+  </div>
+
+  <!-- MODE TABS -->
+  <div class="mode-bar">
+    <button class="mode-btn active" data-mode="explore">🔬 Explore Drugs</button>
+    <button class="mode-btn" data-mode="battle">⚔️ Battle Quiz</button>
+    <button class="mode-btn" data-mode="fill">✏️ Fill the Blank</button>
+    <button class="mode-btn" data-mode="reference">📋 Quick Reference</button>
+    <button class="mode-btn" data-mode="cheat">🧠 Memory Hacks</button>
+  </div>
+
+  <!-- CATEGORY PILLS -->
+  <div class="pill-bar" id="pill-bar">
+    <button class="pill active" data-cat="all">All</button>
+  </div>
+
+  <!-- ===== EXPLORE PANEL ===== -->
+  <div class="panel active" id="panel-explore">
+    <div id="explore-content"></div>
+  </div>
+
+  <!-- ===== BATTLE QUIZ PANEL ===== -->
+  <div class="panel" id="panel-battle">
+    <div class="battle-wrap" id="battle-wrap"></div>
+  </div>
+
+  <!-- ===== FILL IN THE BLANK PANEL ===== -->
+  <div class="panel" id="panel-fill">
+    <div class="fill-wrap" id="fill-wrap"></div>
+  </div>
+
+  <!-- ===== QUICK REFERENCE PANEL ===== -->
+  <div class="panel" id="panel-reference">
+    <div class="ref-table-wrap">
+      <table class="ref-table">
+        <thead>
+          <tr>
+            <th>Medication</th>
+            <th>Class</th>
+            <th>MOA</th>
+            <th>Lab to Monitor</th>
+            <th>⚠️ Key Adverse Effects</th>
+            <th>💊 Antidote</th>
+          </tr>
+        </thead>
+        <tbody id="ref-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== CHEAT SHEET PANEL ===== -->
+  <div class="panel" id="panel-cheat">
+    <div class="cheat-grid" id="cheat-grid"></div>
+  </div>
+
+</div>
+
+<script>
+// =============================================
+// DRUG DATA
+// =============================================
+const drugs = [
+  {
+    name: "Heparin",
+    icon: "💉",
+    category: "Anticoagulants",
+    catClass: "cat-anticoag",
+    pharmClass: "Anticoagulant",
+    moa: "Enhances antithrombin III → inactivates thrombin (IIa) and factor Xa → prevents clot formation",
+    indication: "Prevention/treatment of DVT, PE, acute coronary syndrome; bridge to warfarin",
+    adverseKey: ["Bleeding (most serious)", "HIT — paradoxical clotting"],
+    adverseOther: ["Injection-site hematomas"],
+    expected: "Therapeutic aPTT levels, no new clot formation",
+    lab: "aPTT",
+    antidote: "Protamine Sulfate",
+    nursing: ["Monitor aPTT", "Watch platelet counts for HIT", "Antidote: Protamine sulfate"]
+  },
+  {
+    name: "Enoxaparin (Lovenox)",
+    icon: "💗",
+    category: "LMWH",
+    catClass: "cat-lmwh",
+    pharmClass: "Low-molecular-weight heparin (LMWH)",
+    moa: "Selectively inhibits factor Xa (more selective than unfractionated heparin)",
+    indication: "DVT/PE prophylaxis and treatment; postoperative clot prevention",
+    adverseKey: ["Bleeding", "Spinal/epidural hematoma (with neuraxial anesthesia)"],
+    adverseOther: ["Injection-site bruising"],
+    expected: "Prevention of clot formation without excessive bleeding",
+    lab: "No routine monitoring needed",
+    antidote: "Protamine Sulfate (partial reversal)",
+    nursing: ["Given subcutaneously", "No routine lab monitoring", "Do NOT rub injection site", "Antidote: Protamine (partial)"]
+  },
+  {
+    name: "Warfarin (Coumadin)",
+    icon: "🟣",
+    category: "Vitamin K Antagonist",
+    catClass: "cat-vka",
+    pharmClass: "Vitamin K antagonist; oral anticoagulant",
+    moa: "Inhibits vitamin K-dependent clotting factors (II, VII, IX, X)",
+    indication: "Long-term anticoagulation: DVT, PE, A-fib, mechanical heart valves",
+    adverseKey: ["Bleeding", "Warfarin-induced skin necrosis (rare)"],
+    adverseOther: ["Teratogenicity (contraindicated in pregnancy)"],
+    expected: "Therapeutic INR 2-3 (2.5-3.5 for mechanical valves)",
+    lab: "PT/INR",
+    antidote: "Vitamin K (phytonadione)",
+    nursing: ["Monitor PT/INR", "Requires heparin bridge initially", "Consistent vitamin K diet", "Antidote: Vitamin K"]
+  },
+  {
+    name: "Dabigatran (Pradaxa)",
+    icon: "🔷",
+    category: "DOACs",
+    catClass: "cat-doac",
+    pharmClass: "Direct thrombin inhibitor; DOAC",
+    moa: "Directly inhibits thrombin (factor IIa) → prevents fibrinogen → fibrin conversion",
+    indication: "Stroke prevention in A-fib; DVT/PE treatment and prevention",
+    adverseKey: ["Bleeding", "GI irritation/dyspepsia"],
+    adverseOther: ["Gastritis-like symptoms"],
+    expected: "Prevention of thrombus formation without excessive bleeding",
+    lab: "No routine monitoring",
+    antidote: "Idarucizumab (Praxbind)",
+    nursing: ["No routine lab monitoring", "Do NOT open/crush capsule", "Antidote: Idarucizumab (Praxbind)"]
+  },
+  {
+    name: "Argatroban",
+    icon: "🛡️",
+    category: "Direct Thrombin Inhibitors",
+    catClass: "cat-dti",
+    pharmClass: "Direct thrombin inhibitor",
+    moa: "Directly inhibits thrombin independent of antithrombin III",
+    indication: "Anticoagulation in patients with confirmed/suspected HIT",
+    adverseKey: ["Bleeding"],
+    adverseOther: ["Hypotension"],
+    expected: "Therapeutic anticoagulation without worsening HIT",
+    lab: "aPTT",
+    antidote: "No specific antidote",
+    nursing: ["Monitor aPTT", "IV administration only", "Preferred drug for HIT patients"]
+  },
+  {
+    name: "Apixaban (Eliquis)",
+    icon: "💠",
+    category: "DOACs",
+    catClass: "cat-doac",
+    pharmClass: "Factor Xa inhibitor; DOAC",
+    moa: "Directly inhibits factor Xa → prevents thrombin generation",
+    indication: "Stroke prevention in A-fib; DVT/PE treatment and prevention",
+    adverseKey: ["Bleeding"],
+    adverseOther: ["Bruising"],
+    expected: "Reduced clot formation with stable hemodynamics",
+    lab: "No routine monitoring",
+    antidote: "Andexanet alfa",
+    nursing: ["No routine lab monitoring", "Lower bleeding risk vs warfarin", "Antidote: Andexanet alfa"]
+  },
+  {
+    name: "Rivaroxaban (Xarelto)",
+    icon: "🔹",
+    category: "DOACs",
+    catClass: "cat-doac",
+    pharmClass: "Factor Xa inhibitor; DOAC",
+    moa: "Direct inhibition of factor Xa → prevents clot formation",
+    indication: "A-fib, DVT/PE treatment, postoperative clot prevention",
+    adverseKey: ["Bleeding"],
+    adverseOther: ["Anemia"],
+    expected: "Prevention of thromboembolic events",
+    lab: "No routine monitoring",
+    antidote: "Andexanet alfa",
+    nursing: ["TAKE WITH FOOD (improves absorption)", "No routine lab monitoring", "Antidote: Andexanet alfa"]
+  },
+  {
+    name: "Aspirin",
+    icon: "🩸",
+    category: "Antiplatelets",
+    catClass: "cat-antiplatelet",
+    pharmClass: "Antiplatelet; salicylate (COX-1 inhibitor)",
+    moa: "Irreversibly inhibits COX-1 → ↓ thromboxane A₂ → prevents platelet aggregation",
+    indication: "Prevention/treatment of MI & stroke; PAD; post-MI secondary prevention",
+    adverseKey: ["GI bleeding (black/tarry stools, coffee-ground emesis)", "Tinnitus (early toxicity)"],
+    adverseOther: ["Increased bruising", "Gastric irritation"],
+    expected: "Decreased platelet aggregation, reduced thrombus risk",
+    lab: "N/A",
+    antidote: "No specific antidote",
+    nursing: ["Chewable aspirin in acute MI", "Hold before surgery per provider", "Tinnitus = toxicity sign"]
+  },
+  {
+    name: "Clopidogrel (Plavix)",
+    icon: "🔴",
+    category: "Antiplatelets",
+    catClass: "cat-antiplatelet",
+    pharmClass: "Antiplatelet; P2Y12 (ADP) receptor inhibitor",
+    moa: "Inhibits ADP-mediated platelet activation and aggregation",
+    indication: "Prevention of MI/stroke; PAD; post-stent; aspirin intolerance",
+    adverseKey: ["Bleeding (GI, prolonged bleeding time)", "TTP (rare but serious)"],
+    adverseOther: ["Easy bruising"],
+    expected: "Prevention of platelet aggregation and thrombus",
+    lab: "N/A",
+    antidote: "No specific antidote",
+    nursing: ["Do NOT stop abruptly (stent thrombosis risk)", "Often used with aspirin (dual antiplatelet)", "Monitor for bleeding"]
+  },
+  {
+    name: "Alteplase (tPA)",
+    icon: "⚡",
+    category: "Thrombolytics",
+    catClass: "cat-thrombolytic",
+    pharmClass: "Thrombolytic (fibrinolytic)",
+    moa: "Converts plasminogen to plasmin → breaks down fibrin clots",
+    indication: "Acute ischemic stroke, acute MI, pulmonary embolism",
+    adverseKey: ["Bleeding (including intracranial hemorrhage)"],
+    adverseOther: ["Hypotension", "Fever", "Allergic reactions (rare)"],
+    expected: "Restoration of blood flow; improved neuro status (stroke), cardiac function (MI)",
+    lab: "Coagulation labs, neuro checks",
+    antidote: "Aminocaproic acid (for fibrinolysis)",
+    nursing: ["Assess bleeding risk (recent surgery)", "Monitor VS, neuro status, coag labs", "Avoid invasive procedures during therapy"]
+  },
+  {
+    name: "Tenecteplase (TNKase)",
+    icon: "💥",
+    category: "Thrombolytics",
+    catClass: "cat-thrombolytic",
+    pharmClass: "Thrombolytic (fibrinolytic)",
+    moa: "Activates plasminogen to plasmin → lyses fibrin clots",
+    indication: "Acute STEMI when PCI not immediately available",
+    adverseKey: ["Bleeding", "Arrhythmias"],
+    adverseOther: ["Hypotension", "Nausea"],
+    expected: "Relief of chest pain, improved ECG, reperfusion of coronary artery",
+    lab: "Coagulation labs, ECG",
+    antidote: "Aminocaproic acid",
+    nursing: ["Single IV bolus (weight-based)", "Monitor bleeding signs", "Monitor VS and ECG", "Avoid concurrent anticoagulants unless directed"]
+  },
+  {
+    name: "Protamine Sulfate",
+    icon: "🟢",
+    category: "Antidotes",
+    catClass: "cat-antidote",
+    pharmClass: "Anticoagulant reversal agent",
+    moa: "Binds to heparin forming a stable complex → neutralizes anticoagulant effect",
+    indication: "Heparin overdose; reverse anticoagulation after surgery",
+    adverseKey: ["Hypotension", "Anaphylaxis (fish allergy / previous exposure)"],
+    adverseOther: ["Bradycardia", "Flushing"],
+    expected: "Rapid normalization of aPTT, decreased bleeding risk",
+    lab: "aPTT",
+    antidote: "N/A (it IS the antidote)",
+    nursing: ["Administer slowly IV (max 50mg/10min)", "Monitor for hypotension & allergic reaction", "⚠️ Fish allergy = higher anaphylaxis risk", "Have emergency equipment ready"]
+  },
+  {
+    name: "Vitamin K (Phytonadione)",
+    icon: "🥦",
+    category: "Antidotes",
+    catClass: "cat-antidote",
+    pharmClass: "Fat-soluble vitamin; anticoagulant antagonist",
+    moa: "Acts as cofactor for hepatic synthesis of clotting factors II, VII, IX, X",
+    indication: "Warfarin overdose or elevated INR with bleeding risk",
+    adverseKey: ["Hypersensitivity reactions (rare)"],
+    adverseOther: ["Flushing", "Dizziness", "Pain at injection site"],
+    expected: "Decreased INR, improved clotting ability, reduced bleeding",
+    lab: "INR",
+    antidote: "N/A (it IS the antidote)",
+    nursing: ["Monitor INR before and after", "Can give orally or IV (IV = faster but anaphylaxis risk)", "Educate: consistent vitamin K intake on warfarin"]
+  }
+];
+
+// =============================================
+// STATE
+// =============================================
+let mastered = new Set();
+let xp = 0;
+let streak = 0;
+let bestScore = null;
+let currentCat = 'all';
+
+try {
+  const s = JSON.parse(localStorage.getItem('clot_state') || '{}');
+  mastered = new Set(s.mastered || []);
+  xp = s.xp || 0;
+  streak = s.streak || 0;
+  bestScore = s.bestScore ?? null;
+} catch(e){}
+
+function save() {
+  try { localStorage.setItem('clot_state', JSON.stringify({ mastered:[...mastered], xp, streak, bestScore })); } catch(e){}
+}
+
+function addXP(n) { xp += n; save(); updateXP(); }
+
+function updateXP() {
+  const max = drugs.length * 10;
+  const pct = Math.min((xp / max) * 100, 100);
+  document.getElementById('xp-fill').style.width = pct + '%';
+  document.getElementById('xp-label').textContent = `XP: ${xp} / ${max}`;
+  document.getElementById('streak-num').textContent = streak;
+}
+
+// =============================================
+// CATEGORIES
+// =============================================
+const categories = [...new Set(drugs.map(d => d.category))];
+
+function buildPills() {
+  const bar = document.getElementById('pill-bar');
+  categories.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = 'pill';
+    btn.dataset.cat = cat;
+    btn.textContent = cat;
+    btn.onclick = () => {
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      currentCat = cat;
+      renderExplore();
+      renderRefTable();
+    };
+    bar.appendChild(btn);
+  });
+  document.querySelector('.pill[data-cat="all"]').onclick = () => {
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    document.querySelector('.pill[data-cat="all"]').classList.add('active');
+    currentCat = 'all';
+    renderExplore();
+    renderRefTable();
+  };
+}
+
+function filtered() {
+  return currentCat === 'all' ? drugs : drugs.filter(d => d.category === currentCat);
+}
+
+// =============================================
+// EXPLORE VIEW — HORIZONTAL CAROUSEL WITH EXPANDING CARDS
+// =============================================
+function renderExplore() {
+  const container = document.getElementById('explore-content');
+  const f = filtered();
+  
+  // Group by category
+  const groups = {};
+  f.forEach(d => {
+    if (!groups[d.category]) groups[d.category] = [];
+    groups[d.category].push(d);
+  });
+  
+  container.innerHTML = '';
+  
+  Object.entries(groups).forEach(([cat, meds]) => {
+    const section = document.createElement('div');
+    section.className = 'carousel-section';
+    section.innerHTML = `<div class="section-title">${meds[0].icon} ${cat}</div>`;
+    
+    const track = document.createElement('div');
+    track.className = 'carousel-track';
+    
+    meds.forEach(d => {
+      const tile = document.createElement('div');
+      tile.className = `drug-tile ${d.catClass}`;
+      const isMastered = mastered.has(d.name);
+      
+      tile.innerHTML = `
+        <div class="tile-header">
+          <div class="tile-mastery ${isMastered ? 'done' : ''}" data-drug="${d.name}">${isMastered ? '✅' : '○'}</div>
+          <div class="tile-icon">${d.icon}</div>
+          <div class="tile-name">${d.name}</div>
+          <div class="tile-class">${d.pharmClass}</div>
+        </div>
+        <div class="tile-body">
+          <div class="detail-block">
+            <div class="detail-label label-moa">⚙️ Mechanism of Action</div>
+            <div class="detail-text">${d.moa}</div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label label-indication">🏥 Indications</div>
+            <div class="detail-text">${d.indication}</div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label label-adverse">⚠️ Key Adverse Effects</div>
+            <div class="detail-text">${d.adverseKey.map(a => `<span class="adverse-badge">${a}</span>`).join(' ')}</div>
+            ${d.adverseOther.length ? `<div class="detail-text" style="margin-top:4px;font-size:0.8rem">${d.adverseOther.join(' • ')}</div>` : ''}
+          </div>
+          <div class="detail-block">
+            <div class="detail-label label-expected">✅ Expected Response</div>
+            <div class="detail-text">${d.expected}</div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-label label-nursing">📋 Nursing Notes</div>
+            ${d.nursing.map(n => `<div class="nursing-highlight">→ ${n}</div>`).join('')}
+          </div>
+          ${d.antidote && d.antidote !== 'N/A (it IS the antidote)' && d.antidote !== 'No specific antidote' ? `
+          <div class="antidote-box">
+            <div><div class="antidote-label">🛡️ Antidote</div><div class="antidote-name">${d.antidote}</div></div>
+          </div>` : ''}
+        </div>
+        <div class="tile-expand-hint">tap to expand ↓</div>
+      `;
+      
+      tile.addEventListener('click', (e) => {
+        if (e.target.closest('.tile-mastery')) return;
+        tile.classList.toggle('expanded');
+      });
+      
+      tile.querySelector('.tile-mastery').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const name = e.currentTarget.dataset.drug;
+        if (mastered.has(name)) { mastered.delete(name); xp = Math.max(0, xp - 10); }
+        else { mastered.add(name); addXP(10); }
+        save();
+        updateXP();
+        renderExplore();
+      });
+      
+      track.appendChild(tile);
+    });
+    
+    section.appendChild(track);
+    container.appendChild(section);
+  });
+}
+
+// =============================================
+// REFERENCE TABLE
+// =============================================
+function renderRefTable() {
+  const tbody = document.getElementById('ref-body');
+  tbody.innerHTML = '';
+  filtered().forEach(d => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="name-cell">${d.icon} ${d.name}</td>
+      <td>${d.pharmClass}</td>
+      <td>${d.moa}</td>
+      <td class="lab-text">${d.lab}</td>
+      <td class="danger-text">${d.adverseKey.join('; ')}</td>
+      <td class="antidote-text">${d.antidote}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+// =============================================
+// BATTLE QUIZ
+// =============================================
+function generateBattleQ() {
+  const qs = [];
+  const all = [...drugs];
+  
+  // Type 1: Antidote matching
+  all.filter(d => d.antidote && !d.antidote.includes('N/A') && !d.antidote.includes('No specific')).forEach(d => {
+    const wrongs = all.filter(o => o.antidote !== d.antidote && !o.antidote.includes('N/A') && !o.antidote.includes('No specific')).sort(()=>Math.random()-0.5).slice(0,3).map(o=>o.antidote);
+    if (wrongs.length >= 3) {
+      qs.push({
+        q: `A patient on ${d.name} is experiencing uncontrolled bleeding. What is the specific antidote?`,
+        correct: d.antidote,
+        options: shuffle([d.antidote, ...wrongs]),
+        explain: `${d.name}'s antidote is ${d.antidote}. Key nursing: ${d.nursing[0]}`
+      });
+    }
+  });
+  
+  // Type 2: Lab monitoring
+  all.forEach(d => {
+    const labs = [...new Set(all.map(o=>o.lab))].filter(l => l !== d.lab);
+    const wrongs = shuffle(labs).slice(0,3);
+    if (wrongs.length >= 3) {
+      qs.push({
+        q: `Which lab value should the nurse monitor for a patient on ${d.name}?`,
+        correct: d.lab,
+        options: shuffle([d.lab, ...wrongs]),
+        explain: `${d.name} requires monitoring: ${d.lab}. ${d.nursing.join('; ')}`
+      });
+    }
+  });
+  
+  // Type 3: Adverse effect identification
+  all.forEach(d => {
+    if (d.adverseKey.length > 0) {
+      const wrongs = all.filter(o => o.name !== d.name && o.adverseKey[0] !== d.adverseKey[0]).sort(()=>Math.random()-0.5).slice(0,3).map(o=>o.adverseKey[0]);
+      if (wrongs.length >= 3) {
+        qs.push({
+          q: `A patient on ${d.name} develops a complication. Which is the PRIORITY adverse effect to watch for?`,
+          correct: d.adverseKey[0],
+          options: shuffle([d.adverseKey[0], ...wrongs]),
+          explain: `${d.name}'s priority adverse effect: ${d.adverseKey[0]}. Other effects: ${d.adverseOther.join(', ') || 'none listed'}`
+        });
+      }
+    }
+  });
+  
+  // Type 4: Drug class identification
+  all.forEach(d => {
+    const wrongs = [...new Set(all.filter(o=>o.pharmClass !== d.pharmClass).map(o=>o.pharmClass))].sort(()=>Math.random()-0.5).slice(0,3);
+    if (wrongs.length >= 3) {
+      qs.push({
+        q: `${d.name} belongs to which drug class?`,
+        correct: d.pharmClass,
+        options: shuffle([d.pharmClass, ...wrongs]),
+        explain: `${d.name} is classified as: ${d.pharmClass}. MOA: ${d.moa}`
+      });
+    }
+  });
+  
+  // Type 5: Clinical scenarios
+  const scenarios = [
+    { q: "A patient on heparin has a sudden platelet drop from 200,000 to 80,000. The nurse suspects:", correct: "HIT (Heparin-Induced Thrombocytopenia)", options: ["HIT (Heparin-Induced Thrombocytopenia)", "DIC", "Normal heparin response", "Hemolytic anemia"], explain: "A >50% drop in platelets during heparin therapy = HIT. Discontinue heparin immediately and switch to Argatroban." },
+    { q: "A patient's INR is 5.2 and they're on Warfarin. What should the nurse anticipate?", correct: "Hold warfarin and administer Vitamin K", options: ["Hold warfarin and administer Vitamin K", "Increase the warfarin dose", "Give protamine sulfate", "Switch to aspirin"], explain: "INR >4 with warfarin = high bleeding risk. Hold dose and give Vitamin K (antidote). Therapeutic INR = 2-3." },
+    { q: "Which DOAC must be taken WITH FOOD for proper absorption?", correct: "Rivaroxaban (Xarelto)", options: ["Rivaroxaban (Xarelto)", "Apixaban (Eliquis)", "Dabigatran (Pradaxa)", "Warfarin (Coumadin)"], explain: "Rivaroxaban requires food for optimal absorption. This is a commonly tested nursing point!" },
+    { q: "A patient with HIT needs anticoagulation. Which drug is preferred?", correct: "Argatroban", options: ["Argatroban", "Heparin at lower dose", "Enoxaparin", "Warfarin"], explain: "Argatroban is a direct thrombin inhibitor preferred in HIT — it works independently of antithrombin III and doesn't cross-react with heparin antibodies." },
+    { q: "A patient is receiving Alteplase for acute ischemic stroke and develops sudden severe headache. Priority action?", correct: "Stop the infusion immediately and assess neuro status", options: ["Stop the infusion immediately and assess neuro status", "Administer acetaminophen and continue", "Increase the infusion rate", "Check blood glucose"], explain: "Sudden headache during tPA = possible intracranial hemorrhage. Stop infusion IMMEDIATELY, perform neuro checks, notify provider." },
+    { q: "Which statement about Dabigatran (Pradaxa) is CORRECT?", correct: "Do NOT open or crush the capsule", options: ["Do NOT open or crush the capsule", "Requires weekly INR monitoring", "Antidote is Vitamin K", "Must be given IV only"], explain: "Dabigatran capsules must NOT be opened or crushed. No routine monitoring needed. Antidote = Idarucizumab (Praxbind)." },
+    { q: "Protamine sulfate should be used with EXTRA CAUTION in patients with:", correct: "Fish allergy", options: ["Fish allergy", "Penicillin allergy", "Latex allergy", "Sulfa allergy"], explain: "Protamine is derived from fish sperm — patients with fish allergy have higher risk of anaphylaxis!" },
+    { q: "A nurse is educating a patient on warfarin about diet. The key teaching point is:", correct: "Maintain CONSISTENT vitamin K intake (don't eliminate it)", options: ["Maintain CONSISTENT vitamin K intake (don't eliminate it)", "Avoid all green vegetables completely", "Eat as much vitamin K as possible", "Vitamin K has no effect on warfarin"], explain: "The key is CONSISTENCY, not elimination. Sudden changes in vitamin K intake alter warfarin's effectiveness." },
+  ];
+  
+  qs.push(...scenarios);
+  return shuffle(qs).slice(0, 15);
+}
+
+let battleQs = [], battleIdx = 0, battleCorrect = 0;
+
+function startBattle() {
+  battleQs = generateBattleQ();
+  battleIdx = 0;
+  battleCorrect = 0;
+  renderBattle();
+}
+
+function renderBattle() {
+  const wrap = document.getElementById('battle-wrap');
+  
+  if (battleIdx >= battleQs.length) {
+    const pct = Math.round((battleCorrect / battleQs.length) * 100);
+    if (bestScore === null || pct > bestScore) bestScore = pct;
+    save();
+    
+    let msg = '', color = '';
+    if (pct === 100) { msg = '🏆 FLAWLESS VICTORY! Clotting drug master!'; color = 'var(--neon-amber)'; confettiBurst(); }
+    else if (pct >= 80) { msg = '⚔️ Excellent fight! Almost perfect!'; color = 'var(--neon-green)'; }
+    else if (pct >= 60) { msg = '💪 Good effort! Keep battling!'; color = 'var(--neon-blue)'; }
+    else { msg = '📖 Hit the study cards and come back stronger!'; color = 'var(--neon-red)'; }
+    
+    wrap.innerHTML = `
+      <div class="battle-results">
+        <div class="result-score" style="color:${color}">${pct}%</div>
+        <div class="result-msg">${msg}</div>
+        <p style="color:var(--text-dim);margin-top:8px">${battleCorrect} / ${battleQs.length} correct</p>
+        <button class="result-btn" onclick="startBattle()">⚔️ Battle Again</button>
+      </div>
+    `;
+    return;
+  }
+  
+  const q = battleQs[battleIdx];
+  
+  const dots = battleQs.map((_, i) => {
+    let cls = 'bp-dot';
+    if (i === battleIdx) cls += ' current';
+    return `<div class="${cls}" id="dot-${i}"></div>`;
+  }).join('');
+  
+  wrap.innerHTML = `
+    <div class="battle-title">⚔️ Battle Quiz</div>
+    <div class="battle-sub">Question ${battleIdx + 1} of ${battleQs.length}</div>
+    <div class="battle-progress">${dots}</div>
+    <div class="battle-card">
+      <div class="battle-q">${q.q}</div>
+      <div class="battle-opts">
+        ${q.options.map((o,i) => `<button class="battle-opt" data-i="${i}" onclick="battleAnswer(this,${i})">${o}</button>`).join('')}
+      </div>
+      <div class="battle-explain" id="battle-explain">${q.explain}</div>
+    </div>
+  `;
+}
+
+function battleAnswer(btn, idx) {
+  const q = battleQs[battleIdx];
+  const isCorrect = q.options[idx] === q.correct;
+  const allBtns = document.querySelectorAll('.battle-opt');
+  
+  allBtns.forEach((b, i) => {
+    b.classList.add('locked');
+    if (q.options[i] === q.correct) b.classList.add('correct-pick');
+  });
+  
+  if (isCorrect) {
+    battleCorrect++;
+    streak++;
+    addXP(5);
+    document.getElementById(`dot-${battleIdx}`).classList.add('correct');
+  } else {
+    btn.classList.add('wrong-pick');
+    streak = 0;
+    document.getElementById(`dot-${battleIdx}`).classList.add('wrong');
+  }
+  save();
+  updateXP();
+  
+  document.getElementById('battle-explain').classList.add('show');
+  
+  setTimeout(() => { battleIdx++; renderBattle(); }, 2800);
+}
+
+// =============================================
+// FILL IN THE BLANK
+// =============================================
+function generateFillBlanks() {
+  const items = [];
+  
+  drugs.forEach(d => {
+    if (d.antidote && !d.antidote.includes('N/A') && !d.antidote.includes('No specific')) {
+      items.push({ prompt: `The antidote for <span class="fill-blank" id="blank">_______</span> is ${d.antidote}.`, answer: d.name, hint: d.pharmClass });
+      items.push({ prompt: `${d.name} overdose can be reversed with <span class="fill-blank" id="blank">_______</span>.`, answer: d.antidote, hint: `This reverses ${d.pharmClass}` });
+    }
+    items.push({ prompt: `${d.name} is monitored using <span class="fill-blank" id="blank">_______</span> lab values.`, answer: d.lab, hint: d.pharmClass });
+    if (d.adverseKey[0]) {
+      items.push({ prompt: `The priority adverse effect of ${d.name} is <span class="fill-blank" id="blank">_______</span>.`, answer: d.adverseKey[0], hint: `Think: most dangerous side effect` });
+    }
+  });
+  
+  return shuffle(items).slice(0, 12);
+}
+
+let fillItems = [], fillIdx = 0, fillCorrect = 0;
+
+function startFill() {
+  fillItems = generateFillBlanks();
+  fillIdx = 0;
+  fillCorrect = 0;
+  renderFill();
+}
+
+function renderFill() {
+  const wrap = document.getElementById('fill-wrap');
+  
+  if (fillIdx >= fillItems.length) {
+    const pct = Math.round((fillCorrect / fillItems.length) * 100);
+    wrap.innerHTML = `
+      <div class="battle-results">
+        <div class="result-score" style="color:var(--neon-cyan)">${pct}%</div>
+        <div class="result-msg">${pct >= 80 ? '🧠 Incredible recall!' : pct >= 50 ? '💡 Getting there! Keep it up!' : '📚 Practice makes perfect!'}</div>
+        <p style="color:var(--text-dim);margin-top:8px">${fillCorrect} / ${fillItems.length} correct</p>
+        <button class="result-btn" onclick="startFill()" style="background:linear-gradient(135deg,var(--neon-cyan),var(--neon-green))">✏️ Try Again</button>
+      </div>
+    `;
+    return;
+  }
+  
+  const item = fillItems[fillIdx];
+  
+  wrap.innerHTML = `
+    <div class="fill-title">✏️ Fill in the Blank</div>
+    <p style="text-align:center;color:var(--text-dim);font-size:0.85rem;margin-bottom:20px">Question ${fillIdx+1} of ${fillItems.length}</p>
+    <div class="fill-card">
+      <div class="fill-prompt">${item.prompt}</div>
+      <p style="font-size:0.78rem;color:var(--text-dim);margin-bottom:12px">💡 Hint: ${item.hint}</p>
+      <div class="fill-input-row">
+        <input class="fill-input" id="fill-input" placeholder="Type your answer..." autocomplete="off" />
+        <button class="fill-check-btn" onclick="checkFill()">Check</button>
+      </div>
+      <div class="fill-feedback" id="fill-feedback"></div>
+    </div>
+    <div class="fill-nav">
+      <button class="fill-nav-btn" onclick="skipFill()">Skip →</button>
+    </div>
+  `;
+  
+  document.getElementById('fill-input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') checkFill();
+  });
+  document.getElementById('fill-input').focus();
+}
+
+function checkFill() {
+  const input = document.getElementById('fill-input').value.trim();
+  const item = fillItems[fillIdx];
+  const fb = document.getElementById('fill-feedback');
+  const blank = document.getElementById('blank');
+  
+  const normalize = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const isCorrect = normalize(input).includes(normalize(item.answer)) || normalize(item.answer).includes(normalize(input));
+  
+  if (isCorrect && input.length > 2) {
+    fb.textContent = '✅ Correct! ' + item.answer;
+    fb.className = 'fill-feedback show correct';
+    blank.textContent = item.answer;
+    blank.classList.add('revealed');
+    fillCorrect++;
+    streak++;
+    addXP(3);
+  } else {
+    fb.textContent = '❌ The answer is: ' + item.answer;
+    fb.className = 'fill-feedback show wrong';
+    blank.textContent = item.answer;
+    blank.classList.add('revealed');
+    streak = 0;
+  }
+  save();
+  updateXP();
+  
+  setTimeout(() => { fillIdx++; renderFill(); }, 2200);
+}
+
+function skipFill() {
+  const item = fillItems[fillIdx];
+  const blank = document.getElementById('blank');
+  blank.textContent = item.answer;
+  blank.classList.add('revealed');
+  streak = 0;
+  save();
+  updateXP();
+  setTimeout(() => { fillIdx++; renderFill(); }, 1200);
+}
+
+// =============================================
+// CHEAT SHEET / MEMORY HACKS
+// =============================================
+function renderCheat() {
+  const grid = document.getElementById('cheat-grid');
+  const cheats = [
+    {
+      title: "🩸 The Clotting Cascade Simplified",
+      color: "var(--neon-red)",
+      lines: [
+        "<strong>Antiplatelets</strong> (Aspirin, Clopidogrel) → stop platelets from <span class='red'>clumping</span>",
+        "<strong>Anticoagulants</strong> (Heparin, Warfarin, DOACs) → stop the clotting <span class='red'>cascade</span>",
+        "<strong>Thrombolytics</strong> (Alteplase, Tenecteplase) → <span class='green'>dissolve</span> existing clots",
+        "Remember: Antiplatelets prevent, Anticoagulants slow, Thrombolytics destroy!"
+      ]
+    },
+    {
+      title: "💊 Antidote Matching — MUST KNOW",
+      color: "var(--neon-green)",
+      lines: [
+        "<strong>Heparin</strong> → <span class='green'>Protamine Sulfate</span>",
+        "<strong>Warfarin</strong> → <span class='green'>Vitamin K</span>",
+        "<strong>Dabigatran</strong> → <span class='green'>Idarucizumab (Praxbind)</span>",
+        "<strong>Apixaban/Rivaroxaban</strong> (Xa inhibitors) → <span class='green'>Andexanet Alfa</span>",
+        "Mnemonic: <strong class='red'>\"Help! War Damaged the River\"</strong> = Hep-Protamine, War-VitK, Dab-Idaruc, Riv/Api-Andex"
+      ]
+    },
+    {
+      title: "🔬 Lab Monitoring Cheat Code",
+      color: "var(--neon-cyan)",
+      lines: [
+        "<strong>Heparin / Argatroban</strong> → <span class='cyan'>aPTT</span> (intrinsic pathway)",
+        "<strong>Warfarin</strong> → <span class='cyan'>PT / INR</span> (extrinsic pathway)",
+        "<strong>DOACs (Dabigatran, Apixaban, Rivaroxaban)</strong> → <span class='green'>NO routine monitoring!</span>",
+        "<strong>Enoxaparin (LMWH)</strong> → <span class='green'>NO routine monitoring!</span>",
+        "Mnemonic: <strong>\"HepAraTT\"</strong> = Heparin/Argatroban = aPTT"
+      ]
+    },
+    {
+      title: "⚠️ HIT — The Heparin Trap",
+      color: "var(--neon-amber)",
+      lines: [
+        "HIT = <strong class='red'>Heparin-Induced Thrombocytopenia</strong>",
+        "Platelets drop >50% = <span class='red'>STOP heparin immediately</span>",
+        "Paradox: Low platelets but <span class='red'>INCREASED clotting risk</span>",
+        "Switch to <strong>Argatroban</strong> (direct thrombin inhibitor, works without antithrombin III)",
+        "NEVER give <span class='red'>Enoxaparin for HIT</span> — it's still a heparin product!"
+      ]
+    },
+    {
+      title: "🟣 Warfarin Survival Guide",
+      color: "var(--neon-purple)",
+      lines: [
+        "Therapeutic INR: <strong>2.0–3.0</strong> (mechanical valves: 2.5–3.5)",
+        "Takes <strong>3-5 days</strong> to reach therapeutic levels → needs <strong>heparin bridge</strong>",
+        "Diet: <strong>CONSISTENT</strong> vitamin K intake (don't eliminate greens!)",
+        "<span class='red'>Teratogenic</span> — absolutely contraindicated in pregnancy",
+        "Antidote: <span class='green'>Vitamin K</span> (phytonadione)"
+      ]
+    },
+    {
+      title: "🔷 DOAC Quick Facts",
+      color: "var(--neon-blue)",
+      lines: [
+        "<strong>No routine lab monitoring</strong> for any DOAC — huge advantage!",
+        "<strong>Dabigatran</strong>: Don't crush capsule; antidote = Idarucizumab",
+        "<strong>Rivaroxaban</strong>: <span class='red'>MUST take with food!</span>",
+        "<strong>Apixaban</strong>: Lowest bleeding risk among DOACs",
+        "Xa inhibitor antidote = <span class='green'>Andexanet Alfa</span>"
+      ]
+    },
+    {
+      title: "⚡ Thrombolytic Red Flags",
+      color: "var(--neon-lime)",
+      lines: [
+        "Used for: acute ischemic <strong>stroke</strong>, <strong>STEMI</strong>, massive <strong>PE</strong>",
+        "<span class='red'>Biggest risk: HEMORRHAGE</span> (including intracranial!)",
+        "Sudden severe headache during tPA = <span class='red'>STOP immediately!</span> → possible brain bleed",
+        "Avoid ALL invasive procedures during therapy",
+        "Tenecteplase advantage: <strong>single IV bolus</strong> (vs alteplase infusion)"
+      ]
+    },
+    {
+      title: "🐟 Protamine — The Fish Connection",
+      color: "var(--neon-green)",
+      lines: [
+        "Derived from <strong>fish sperm</strong> (salmon)",
+        "<span class='red'>Fish allergy = higher anaphylaxis risk!</span>",
+        "Reverses <strong>heparin</strong> fully; <strong>LMWH</strong> only partially",
+        "Administer slowly IV: <strong>max 50mg over 10 min</strong>",
+        "Always have <strong>emergency equipment</strong> at bedside!"
+      ]
+    },
+    {
+      title: "🔴 Dual Antiplatelet Therapy (DAPT)",
+      color: "var(--neon-red)",
+      lines: [
+        "<strong>Aspirin + Clopidogrel</strong> = standard DAPT",
+        "Used post-<strong>stent placement</strong> and post-<strong>MI</strong>",
+        "<span class='red'>NEVER stop Clopidogrel abruptly</span> after stent → stent thrombosis risk!",
+        "Aspirin toxicity sign = <strong>tinnitus</strong> (ringing in ears)",
+        "Clopidogrel rare risk: <strong>TTP</strong> (thrombotic thrombocytopenic purpura)"
+      ]
+    }
+  ];
+  
+  grid.innerHTML = '';
+  cheats.forEach((c, i) => {
+    const block = document.createElement('div');
+    block.className = 'cheat-block';
+    block.style.animation = `slideUp 0.3s ease-out ${i * 0.06}s both`;
+    block.innerHTML = `
+      <h3 style="color:${c.color}">${c.title}</h3>
+      ${c.lines.map(l => `<div class="cheat-line">${l}</div>`).join('')}
+    `;
+    grid.appendChild(block);
+  });
+}
+
+// =============================================
+// MODE SWITCHING
+// =============================================
+document.querySelectorAll('.mode-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(`panel-${btn.dataset.mode}`).classList.add('active');
+    
+    if (btn.dataset.mode === 'battle') startBattle();
+    if (btn.dataset.mode === 'fill') startFill();
+    if (btn.dataset.mode === 'cheat') renderCheat();
+  });
+});
+
+// =============================================
+// UTILITIES
+// =============================================
+function shuffle(a) {
+  const arr = [...a];
+  for (let i = arr.length-1; i > 0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function confettiBurst() {
+  const colors = ['#ff3366','#4d7cff','#a855f7','#22d3a7','#ffb347','#06d6f2','#f472b6'];
+  for (let i = 0; i < 50; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random()*100+'vw';
+    c.style.top = (40+Math.random()*50)+'vh';
+    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDelay = Math.random()*0.4+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(), 2000);
+  }
+}
+
+// =============================================
+// INIT
+// =============================================
+buildPills();
+renderExplore();
+renderRefTable();
+renderCheat();
+updateXP();
+</script>
+</body>
+</html>
