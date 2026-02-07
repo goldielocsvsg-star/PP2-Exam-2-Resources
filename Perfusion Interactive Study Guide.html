@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💊 Perfusion Medications Mastery Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-dark: #0f0e17;
+  --bg-card: #1a1932;
+  --bg-card-hover: #232147;
+  --text-primary: #fffffe;
+  --text-secondary: #a7a9be;
+  --accent-pink: #ff6e96;
+  --accent-blue: #7f5af0;
+  --accent-teal: #2cb67d;
+  --accent-orange: #ff8906;
+  --accent-yellow: #ffd803;
+  --accent-red: #e53170;
+  --accent-cyan: #00eeff;
+  --gradient-fire: linear-gradient(135deg, #ff6e96, #ff8906);
+  --gradient-ocean: linear-gradient(135deg, #7f5af0, #00eeff);
+  --gradient-forest: linear-gradient(135deg, #2cb67d, #ffd803);
+  --gradient-sunset: linear-gradient(135deg, #e53170, #ff8906);
+  --shadow-glow: 0 0 30px rgba(127, 90, 240, 0.3);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Animated background */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: 
+    radial-gradient(ellipse at 20% 50%, rgba(127,90,240,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(255,110,150,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(44,182,125,0.06) 0%, transparent 50%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===== HEADER ===== */
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 50px 20px 30px;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 700;
+  background: var(--gradient-ocean);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.hero p {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ===== PROGRESS DASHBOARD ===== */
+.dashboard {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px;
+  flex-wrap: wrap;
+  z-index: 1;
+  position: relative;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(127,90,240,0.2);
+  border-radius: var(--radius);
+  padding: 16px 24px;
+  text-align: center;
+  min-width: 140px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-glow);
+}
+
+.stat-card .stat-num {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stat-card .stat-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+.stat-num.pink { color: var(--accent-pink); }
+.stat-num.blue { color: var(--accent-blue); }
+.stat-num.teal { color: var(--accent-teal); }
+.stat-num.orange { color: var(--accent-orange); }
+
+/* ===== PROGRESS BAR ===== */
+.progress-wrap {
+  max-width: 600px;
+  margin: 0 auto 10px;
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.progress-bar-outer {
+  background: rgba(127,90,240,0.15);
+  border-radius: 20px;
+  height: 14px;
+  overflow: hidden;
+}
+
+.progress-bar-inner {
+  height: 100%;
+  border-radius: 20px;
+  background: var(--gradient-ocean);
+  transition: width 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+}
+
+.progress-bar-inner::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.progress-text {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 6px;
+}
+
+/* ===== NAVIGATION ===== */
+.nav-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px 20px 10px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.nav-tab {
+  background: var(--bg-card);
+  border: 2px solid transparent;
+  border-radius: 30px;
+  padding: 10px 22px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.nav-tab:hover { border-color: var(--accent-blue); color: var(--text-primary); }
+.nav-tab.active {
+  background: var(--accent-blue);
+  color: white;
+  border-color: var(--accent-blue);
+  box-shadow: 0 4px 15px rgba(127,90,240,0.4);
+}
+
+/* ===== CATEGORY FILTERS ===== */
+.cat-filters {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px 20px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.cat-btn {
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.15);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.cat-btn:hover { border-color: var(--accent-teal); color: var(--text-primary); }
+.cat-btn.active {
+  background: var(--accent-teal);
+  color: white;
+  border-color: var(--accent-teal);
+}
+
+/* ===== VIEWS ===== */
+.view { display: none; padding: 20px; max-width: 1400px; margin: 0 auto; position: relative; z-index: 1; }
+.view.active { display: block; }
+
+/* ===== FLIP CARDS ===== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.flip-card {
+  perspective: 1000px;
+  height: 380px;
+  cursor: pointer;
+}
+
+.flip-card-inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+
+.flip-front, .flip-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: var(--radius);
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.flip-front {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+  background: var(--bg-card);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Category color schemes */
+.cat-diuretics .flip-front { background: linear-gradient(135deg, #1a3a5c, #2c6faa); }
+.cat-ace-arb .flip-front { background: linear-gradient(135deg, #5c1a5c, #aa2c8f); }
+.cat-ccb .flip-front { background: linear-gradient(135deg, #1a5c3a, #2caa6f); }
+.cat-beta .flip-front { background: linear-gradient(135deg, #5c3a1a, #aa6f2c); }
+.cat-antiplatelet .flip-front { background: linear-gradient(135deg, #5c1a2a, #aa2c4f); }
+.cat-anticoag .flip-front { background: linear-gradient(135deg, #3a1a5c, #6f2caa); }
+.cat-nitrates .flip-front { background: linear-gradient(135deg, #5c5c1a, #aaaa2c); }
+.cat-thrombo .flip-front { background: linear-gradient(135deg, #1a5c5c, #2caaaa); }
+.cat-inotrope .flip-front { background: linear-gradient(135deg, #5c2a1a, #aa4f2c); }
+.cat-statin .flip-front { background: linear-gradient(135deg, #2a3a5c, #4f6faa); }
+.cat-opioid .flip-front { background: linear-gradient(135deg, #4a1a3a, #8a2c6a); }
+.cat-other .flip-front { background: linear-gradient(135deg, #3a3a3a, #6a6a6a); }
+
+.flip-front .drug-icon {
+  font-size: 2.8rem;
+  margin-bottom: 12px;
+}
+
+.flip-front .drug-name {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.flip-front .drug-class {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.flip-front .flip-hint {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.5);
+  position: absolute;
+  bottom: 16px;
+}
+
+.flip-back h3 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.15rem;
+  margin-bottom: 12px;
+  color: var(--accent-cyan);
+}
+
+.flip-back .info-section {
+  margin-bottom: 10px;
+}
+
+.flip-back .info-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent-yellow);
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.flip-back .info-text {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.flip-back .danger-tag {
+  display: inline-block;
+  background: rgba(229,49,112,0.2);
+  color: var(--accent-pink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin: 2px 2px;
+}
+
+.flip-back .safe-tag {
+  display: inline-block;
+  background: rgba(44,182,125,0.2);
+  color: var(--accent-teal);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin: 2px 2px;
+}
+
+.mastered-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0,0,0,0.3);
+  border: 2px solid rgba(255,255,255,0.2);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: all 0.3s;
+  z-index: 10;
+}
+
+.mastered-btn:hover { border-color: var(--accent-teal); }
+.mastered-btn.done {
+  background: var(--accent-teal);
+  border-color: var(--accent-teal);
+}
+
+/* ===== COMPARISON TABLE ===== */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  border: 1px solid rgba(127,90,240,0.2);
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.compare-table th {
+  background: var(--accent-blue);
+  color: white;
+  padding: 14px 16px;
+  text-align: left;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  white-space: nowrap;
+}
+
+.compare-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  color: var(--text-secondary);
+  vertical-align: top;
+}
+
+.compare-table tr:nth-child(even) { background: rgba(127,90,240,0.05); }
+.compare-table tr:hover { background: rgba(127,90,240,0.12); }
+
+.compare-table .drug-name-cell {
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.compare-table .highlight-danger {
+  color: var(--accent-pink);
+  font-weight: 700;
+}
+
+/* ===== QUIZ VIEW ===== */
+.quiz-container {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.quiz-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.quiz-header h2 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.8rem;
+  background: var(--gradient-fire);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.quiz-question-num {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-top: 6px;
+}
+
+.quiz-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(127,90,240,0.2);
+  border-radius: var(--radius);
+  padding: 30px;
+  margin-bottom: 20px;
+}
+
+.quiz-q {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quiz-opt {
+  background: rgba(127,90,240,0.08);
+  border: 2px solid rgba(127,90,240,0.15);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: left;
+}
+
+.quiz-opt:hover:not(.disabled) {
+  border-color: var(--accent-blue);
+  background: rgba(127,90,240,0.15);
+  transform: translateX(4px);
+}
+
+.quiz-opt.correct {
+  border-color: var(--accent-teal);
+  background: rgba(44,182,125,0.2);
+  color: var(--accent-teal);
+}
+
+.quiz-opt.wrong {
+  border-color: var(--accent-red);
+  background: rgba(229,49,112,0.15);
+  color: var(--accent-red);
+}
+
+.quiz-opt.disabled { cursor: default; opacity: 0.6; }
+.quiz-opt.disabled.correct { opacity: 1; }
+
+.quiz-explanation {
+  display: none;
+  margin-top: 16px;
+  padding: 14px;
+  background: rgba(44,182,125,0.1);
+  border-left: 4px solid var(--accent-teal);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.quiz-explanation.show { display: block; animation: fadeIn 0.3s; }
+
+.quiz-nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.quiz-nav-btn {
+  background: var(--accent-blue);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 30px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.quiz-nav-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(127,90,240,0.4); }
+.quiz-nav-btn.restart { background: var(--gradient-fire); }
+
+/* Score display */
+.quiz-score {
+  text-align: center;
+  padding: 40px;
+}
+
+.quiz-score .score-num {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 4rem;
+  font-weight: 700;
+}
+
+.quiz-score .score-msg {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+
+/* ===== MATCHING GAME ===== */
+.match-game {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.match-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.match-header h2 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.6rem;
+  background: var(--gradient-forest);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.match-score-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.match-timer, .match-score-display {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.1rem;
+  color: var(--accent-yellow);
+}
+
+.match-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.match-col h3 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1rem;
+  color: var(--accent-cyan);
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.match-item {
+  background: var(--bg-card);
+  border: 2px solid rgba(127,90,240,0.2);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center;
+}
+
+.match-item:hover:not(.matched):not(.selected) {
+  border-color: var(--accent-blue);
+  transform: scale(1.02);
+}
+
+.match-item.selected {
+  border-color: var(--accent-yellow);
+  background: rgba(255,216,3,0.1);
+  box-shadow: 0 0 12px rgba(255,216,3,0.2);
+}
+
+.match-item.matched {
+  border-color: var(--accent-teal);
+  background: rgba(44,182,125,0.15);
+  color: var(--accent-teal);
+  cursor: default;
+  opacity: 0.7;
+}
+
+.match-item.wrong-flash {
+  animation: wrongShake 0.5s;
+  border-color: var(--accent-red);
+  background: rgba(229,49,112,0.15);
+}
+
+@keyframes wrongShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+/* ===== CHEAT SHEET ===== */
+.cheat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.cheat-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(127,90,240,0.15);
+  border-radius: var(--radius);
+  padding: 20px;
+  transition: transform 0.2s;
+}
+
+.cheat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-glow); }
+
+.cheat-card h3 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.cheat-card .cheat-rule {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 6px;
+}
+
+.cheat-card .cheat-rule strong {
+  color: var(--accent-yellow);
+}
+
+.cheat-card .cheat-rule .pink { color: var(--accent-pink); }
+.cheat-card .cheat-rule .teal { color: var(--accent-teal); }
+
+/* ===== SEARCH BAR ===== */
+.search-wrap {
+  max-width: 500px;
+  margin: 0 auto 20px;
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  background: var(--bg-card);
+  border: 2px solid rgba(127,90,240,0.2);
+  border-radius: 30px;
+  padding: 12px 20px 12px 44px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.search-input:focus { border-color: var(--accent-blue); }
+.search-input::placeholder { color: var(--text-secondary); }
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+}
+
+/* ===== ACHIEVEMENT BADGES ===== */
+.badges-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 20px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.badge {
+  background: var(--bg-card);
+  border: 2px solid rgba(255,255,255,0.1);
+  border-radius: 30px;
+  padding: 6px 14px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.3s;
+  opacity: 0.4;
+}
+
+.badge.earned {
+  opacity: 1;
+  border-color: var(--accent-yellow);
+  color: var(--accent-yellow);
+  box-shadow: 0 0 12px rgba(255,216,3,0.2);
+}
+
+.badge .badge-icon { font-size: 1rem; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  60% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes confetti {
+  0% { transform: translateY(0) rotate(0); opacity: 1; }
+  100% { transform: translateY(-200px) rotate(720deg); opacity: 0; }
+}
+
+.fade-in { animation: fadeIn 0.4s ease-out forwards; }
+.pop-in { animation: popIn 0.5s ease-out forwards; }
+
+/* Confetti burst */
+.confetti-piece {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(127,90,240,0.3); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(127,90,240,0.5); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .cards-grid { grid-template-columns: 1fr; }
+  .flip-card { height: 400px; }
+  .match-columns { grid-template-columns: 1fr; }
+  .dashboard { gap: 8px; }
+  .stat-card { min-width: 110px; padding: 12px 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <h1>💊 Perfusion Medications Mastery</h1>
+  <p>Your interactive guide to confidently learning every perfusion medication — flip, quiz, match, and master!</p>
+</div>
+
+<!-- ===== BADGES ===== -->
+<div class="badges-row" id="badges-row">
+  <div class="badge" id="badge-first"><span class="badge-icon">🌟</span> First Card Flipped</div>
+  <div class="badge" id="badge-5mastered"><span class="badge-icon">🔥</span> 5 Mastered</div>
+  <div class="badge" id="badge-10mastered"><span class="badge-icon">⚡</span> 10 Mastered</div>
+  <div class="badge" id="badge-allmastered"><span class="badge-icon">👑</span> Master of Meds</div>
+  <div class="badge" id="badge-quiz80"><span class="badge-icon">🎯</span> Quiz Ace (80%+)</div>
+  <div class="badge" id="badge-quizperfect"><span class="badge-icon">💎</span> Perfect Score</div>
+  <div class="badge" id="badge-matcher"><span class="badge-icon">🧩</span> Match Pro</div>
+</div>
+
+<!-- ===== DASHBOARD ===== -->
+<div class="dashboard">
+  <div class="stat-card"><div class="stat-num pink" id="total-meds">0</div><div class="stat-label">Total Meds</div></div>
+  <div class="stat-card"><div class="stat-num teal" id="mastered-count">0</div><div class="stat-label">Mastered</div></div>
+  <div class="stat-card"><div class="stat-num blue" id="quiz-best">—</div><div class="stat-label">Best Quiz %</div></div>
+  <div class="stat-card"><div class="stat-num orange" id="streak-count">0</div><div class="stat-label">Streak 🔥</div></div>
+</div>
+
+<!-- ===== PROGRESS BAR ===== -->
+<div class="progress-wrap">
+  <div class="progress-bar-outer"><div class="progress-bar-inner" id="progress-bar" style="width:0%"></div></div>
+  <div class="progress-text" id="progress-text">0% Complete</div>
+</div>
+
+<!-- ===== NAV TABS ===== -->
+<div class="nav-tabs">
+  <button class="nav-tab active" data-view="cards">📇 Flip Cards</button>
+  <button class="nav-tab" data-view="table">📊 Compare Table</button>
+  <button class="nav-tab" data-view="quiz">🧠 NCLEX Quiz</button>
+  <button class="nav-tab" data-view="match">🎮 Match Game</button>
+  <button class="nav-tab" data-view="cheat">⚡ Cheat Sheet</button>
+</div>
+
+<!-- ===== CATEGORY FILTERS ===== -->
+<div class="cat-filters" id="cat-filters">
+  <button class="cat-btn active" data-cat="all">All</button>
+</div>
+
+<!-- ===== SEARCH ===== -->
+<div class="search-wrap" style="position:relative;z-index:1;">
+  <span class="search-icon">🔍</span>
+  <input class="search-input" id="search-input" placeholder="Search medications, classes, effects..." />
+</div>
+
+<!-- ===== FLIP CARDS VIEW ===== -->
+<div class="view active" id="view-cards">
+  <div class="cards-grid" id="cards-grid"></div>
+</div>
+
+<!-- ===== TABLE VIEW ===== -->
+<div class="view" id="view-table">
+  <div class="table-wrap">
+    <table class="compare-table" id="compare-table">
+      <thead>
+        <tr>
+          <th>Medication</th>
+          <th>Class</th>
+          <th>Mechanism</th>
+          <th>Used For</th>
+          <th>⚠️ Key Adverse Effects</th>
+          <th>✅ Expected Response</th>
+        </tr>
+      </thead>
+      <tbody id="table-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== QUIZ VIEW ===== -->
+<div class="view" id="view-quiz">
+  <div class="quiz-container" id="quiz-container"></div>
+</div>
+
+<!-- ===== MATCH GAME VIEW ===== -->
+<div class="view" id="view-match">
+  <div class="match-game" id="match-game"></div>
+</div>
+
+<!-- ===== CHEAT SHEET VIEW ===== -->
+<div class="view" id="view-cheat">
+  <div class="cheat-grid" id="cheat-grid"></div>
+</div>
+
+<script>
+// =============================================
+// MEDICATION DATA
+// =============================================
+const medications = [
+  {
+    name: "Hydrochlorothiazide (HCTZ)",
+    category: "Diuretics",
+    catClass: "cat-diuretics",
+    icon: "💧",
+    pharmClass: "Thiazide diuretic",
+    moa: "Inhibits sodium reabsorption in the distal convoluted tubule → ↑ sodium and water excretion → ↓ blood volume and SVR",
+    indication: "First-line HTN; mild HF; edema",
+    adverseKey: ["Hypokalemia (muscle weakness, dysrhythmias)"],
+    adverseOther: ["Dehydration", "Orthostatic hypotension", "Hyperglycemia", "Hyperuricemia (gout risk)"],
+    expected: "Decreased BP, reduced edema, stable daily weights",
+    nursingTip: "Monitor potassium levels; encourage potassium-rich foods (bananas, oranges)"
+  },
+  {
+    name: "Furosemide",
+    category: "Diuretics",
+    catClass: "cat-diuretics",
+    icon: "🌊",
+    pharmClass: "Loop diuretic",
+    moa: "Blocks Na⁺/Cl⁻ reabsorption in the loop of Henle → powerful diuresis",
+    indication: "Moderate-severe HTN; acute/chronic HF; pulmonary edema",
+    adverseKey: ["Hypokalemia", "Ototoxicity (especially rapid IV)"],
+    adverseOther: ["Dehydration", "Hypotension"],
+    expected: "Rapid reduction in fluid overload, improved breath sounds, decreased BP",
+    nursingTip: "Administer IV slowly to prevent ototoxicity; monitor I&O and daily weights"
+  },
+  {
+    name: "Bumetanide",
+    category: "Diuretics",
+    catClass: "cat-diuretics",
+    icon: "🌊",
+    pharmClass: "Loop diuretic",
+    moa: "Inhibits Na⁺/Cl⁻ reabsorption in loop of Henle → rapid diuresis",
+    indication: "Acute fluid overload, pulmonary edema",
+    adverseKey: ["Hypokalemia", "Ototoxicity (IV, high dose)"],
+    adverseOther: ["Hypotension"],
+    expected: "Decreased crackles, improved oxygenation, ↓ edema",
+    nursingTip: "More potent than furosemide; monitor electrolytes closely"
+  },
+  {
+    name: "Spironolactone",
+    category: "Diuretics",
+    catClass: "cat-diuretics",
+    icon: "🛡️",
+    pharmClass: "Potassium-sparing diuretic / Aldosterone antagonist",
+    moa: "Blocks aldosterone → ↑ Na⁺ and water excretion while retaining K⁺",
+    indication: "HF, HTN, prevention of hypokalemia from other diuretics; chronic HF mortality reduction",
+    adverseKey: ["Hyperkalemia (dangerous dysrhythmias)"],
+    adverseOther: ["Gynecomastia", "Menstrual irregularities"],
+    expected: "Reduced edema, improved cardiac workload, stable K⁺, improved survival",
+    nursingTip: "NEVER combine with K⁺ supplements without close monitoring; check K⁺ regularly"
+  },
+  {
+    name: "Lisinopril / Enalapril / Captopril",
+    category: "ACE Inhibitors & ARBs",
+    catClass: "cat-ace-arb",
+    icon: "🫀",
+    pharmClass: "ACE inhibitors",
+    moa: "Prevents conversion of angiotensin I → angiotensin II → vasodilation, ↓ aldosterone",
+    indication: "HTN, HF, renal protection in diabetes, post-MI with LV dysfunction",
+    adverseKey: ["Dry persistent cough", "Angioedema (life-threatening airway swelling)"],
+    adverseOther: ["Hyperkalemia", "First-dose hypotension"],
+    expected: "Decreased BP, improved cardiac output, slowed HF progression",
+    nursingTip: "Remember: ACE = Angioedema, Cough, Elevated potassium! Monitor airway!"
+  },
+  {
+    name: "Valsartan / Losartan",
+    category: "ACE Inhibitors & ARBs",
+    catClass: "cat-ace-arb",
+    icon: "🔄",
+    pharmClass: "Angiotensin II Receptor Blockers (ARBs)",
+    moa: "Blocks angiotensin II receptors → vasodilation and ↓ aldosterone release",
+    indication: "HTN and HF in patients who cannot tolerate ACE inhibitors (no cough!)",
+    adverseKey: ["Hyperkalemia", "Hypotension"],
+    adverseOther: ["Dizziness"],
+    expected: "Controlled BP without ACE-inhibitor-related cough",
+    nursingTip: "\"ARB = ACE inhibitor without the cough\" — switch patients who develop dry cough on ACEi"
+  },
+  {
+    name: "Nifedipine / Verapamil / Diltiazem",
+    category: "Calcium Channel Blockers",
+    catClass: "cat-ccb",
+    icon: "🧱",
+    pharmClass: "Calcium channel blockers",
+    moa: "Blocks Ca²⁺ entry into cardiac & vascular smooth muscle → vasodilation & ↓ contractility",
+    indication: "HTN, angina, atrial dysrhythmias",
+    adverseKey: ["Bradycardia (verapamil, diltiazem)"],
+    adverseOther: ["Hypotension", "Constipation"],
+    expected: "Decreased BP, reduced chest pain, controlled HR",
+    nursingTip: "Verapamil & Diltiazem = heart rate control; Nifedipine = peripheral vasodilation"
+  },
+  {
+    name: "Amlodipine",
+    category: "Calcium Channel Blockers",
+    catClass: "cat-ccb",
+    icon: "💎",
+    pharmClass: "Dihydropyridine CCB",
+    moa: "Peripheral arterial vasodilation → ↓ systemic vascular resistance",
+    indication: "HTN and chronic stable angina",
+    adverseKey: ["Peripheral edema"],
+    adverseOther: ["Flushing", "Headache"],
+    expected: "Lowered BP, improved exercise tolerance",
+    nursingTip: "Peripheral edema is position-dependent; elevate legs, not a sign of HF worsening"
+  },
+  {
+    name: "Labetalol / Atenolol / Metoprolol",
+    category: "Beta Blockers",
+    catClass: "cat-beta",
+    icon: "🫁",
+    pharmClass: "Beta-adrenergic blockers",
+    moa: "Blocks beta-receptors → ↓ HR, ↓ myocardial contractility, ↓ BP",
+    indication: "HTN, HF (specific agents), post-MI management",
+    adverseKey: ["Bradycardia", "Bronchoconstriction (non-selective)"],
+    adverseOther: ["Hypotension", "Fatigue"],
+    expected: "Decreased HR and BP, reduced cardiac workload",
+    nursingTip: "Hold if HR <60 or SBP <100; NEVER stop abruptly → rebound tachycardia!"
+  },
+  {
+    name: "Carvedilol",
+    category: "Beta Blockers",
+    catClass: "cat-beta",
+    icon: "💪",
+    pharmClass: "Nonselective beta-blocker with α₁ blockade",
+    moa: "Decreases HR and myocardial O₂ demand; prevents cardiac remodeling",
+    indication: "Chronic stable HF (NOT acute decompensation)",
+    adverseKey: ["Bradycardia"],
+    adverseOther: ["Hypotension", "Fatigue"],
+    expected: "Improved EF over time, reduced mortality",
+    nursingTip: "Start LOW, go SLOW; do NOT use in acute decompensated HF"
+  },
+  {
+    name: "Metoprolol XL",
+    category: "Beta Blockers",
+    catClass: "cat-beta",
+    icon: "🔵",
+    pharmClass: "Beta-adrenergic blocker",
+    moa: "Decreases HR, myocardial contractility, and O₂ demand",
+    indication: "MI management; prevention of reinfarction; HF",
+    adverseKey: ["Bradycardia"],
+    adverseOther: ["Hypotension", "Fatigue"],
+    expected: "Lower HR, decreased myocardial workload",
+    nursingTip: "Monitor apical pulse for full minute before admin; hold if <60 bpm"
+  },
+  {
+    name: "Atorvastatin",
+    category: "Statins",
+    catClass: "cat-statin",
+    icon: "📉",
+    pharmClass: "HMG-CoA reductase inhibitor (statin)",
+    moa: "Inhibits cholesterol synthesis in liver → ↓ LDL & total cholesterol → slows atherosclerosis",
+    indication: "Hyperlipidemia; prevention of CVD, stroke, PAD",
+    adverseKey: ["Myopathy (muscle pain, weakness)", "Rhabdomyolysis (dark urine, severe muscle pain)"],
+    adverseOther: ["Elevated liver enzymes"],
+    expected: "Decreased LDL, improved lipid panel, reduced CV risk",
+    nursingTip: "Report unexplained muscle pain immediately; take at bedtime (peak cholesterol synthesis at night)"
+  },
+  {
+    name: "Aspirin (low-dose)",
+    category: "Antiplatelets",
+    catClass: "cat-antiplatelet",
+    icon: "🩸",
+    pharmClass: "Antiplatelet / NSAID",
+    moa: "Inhibits platelet aggregation by blocking thromboxane A₂ → prevents clot formation",
+    indication: "Prevention of MI, stroke, PAD complications; first-line in acute MI",
+    adverseKey: ["GI bleeding (black stools, coffee-ground emesis)", "Tinnitus (early toxicity sign)"],
+    adverseOther: ["Increased bruising"],
+    expected: "Reduced risk of clot formation and vascular events",
+    nursingTip: "Give immediately during suspected MI; assess for bleeding; tinnitus = toxicity!"
+  },
+  {
+    name: "Clopidogrel",
+    category: "Antiplatelets",
+    catClass: "cat-antiplatelet",
+    icon: "🔴",
+    pharmClass: "Antiplatelet (P2Y12 inhibitor)",
+    moa: "Prevents platelet aggregation by inhibiting ADP receptors on platelets",
+    indication: "PAD, post-MI, post-stent, stroke prevention, aspirin intolerance",
+    adverseKey: ["Bleeding (GI, surgical sites, gums)"],
+    adverseOther: ["Bruising", "Rare: TTP"],
+    expected: "Improved blood flow, prevention of thrombus formation",
+    nursingTip: "Hold 5-7 days before surgery; monitor for unusual bleeding"
+  },
+  {
+    name: "Cilostazol",
+    category: "Antiplatelets",
+    catClass: "cat-antiplatelet",
+    icon: "🦵",
+    pharmClass: "Antiplatelet / PDE III inhibitor",
+    moa: "Inhibits platelet aggregation + vasodilation → improves blood flow to extremities",
+    indication: "Intermittent claudication in PAD",
+    adverseKey: ["Tachycardia"],
+    adverseOther: ["Headache", "Palpitations"],
+    expected: "Increased walking distance, reduced leg pain with activity",
+    nursingTip: "Contraindicated in HF! Unique among antiplatelets for its vasodilator effects"
+  },
+  {
+    name: "Heparin",
+    category: "Anticoagulants",
+    catClass: "cat-anticoag",
+    icon: "🧬",
+    pharmClass: "Anticoagulant",
+    moa: "Enhances antithrombin III → inhibits clotting factors IIa (thrombin) and Xa",
+    indication: "Prevention/treatment of DVT, PE, acute coronary syndrome, MI clot prevention",
+    adverseKey: ["Bleeding (most serious)", "Heparin-induced thrombocytopenia (HIT)"],
+    adverseOther: ["Injection-site hematomas"],
+    expected: "No new clot formation, therapeutic aPTT levels, stable circulation",
+    nursingTip: "Monitor aPTT; antidote = PROTAMINE SULFATE; watch platelet counts for HIT!"
+  },
+  {
+    name: "Nitroglycerin",
+    category: "Nitrates",
+    catClass: "cat-nitrates",
+    icon: "❤️‍🔥",
+    pharmClass: "Nitrate / Antianginal",
+    moa: "Venous and coronary artery vasodilation → ↓ preload and myocardial O₂ demand",
+    indication: "Acute chest pain (MI, angina); pulmonary congestion; acute HF",
+    adverseKey: ["Hypotension (hold if SBP <90)", "Headache (very common)"],
+    adverseOther: ["Dizziness", "Reflex tachycardia"],
+    expected: "Relief of chest pain, decreased cardiac workload, reduced dyspnea",
+    nursingTip: "Up to 3 doses SL q5min; if no relief → call 911; check BP before each dose!"
+  },
+  {
+    name: "Morphine Sulfate",
+    category: "Opioid Analgesics",
+    catClass: "cat-opioid",
+    icon: "💉",
+    pharmClass: "Opioid analgesic",
+    moa: "CNS opioid receptor activation → analgesia; venous dilation → ↓ preload; reduces anxiety",
+    indication: "Severe chest pain unrelieved by NTG; MI anxiety; acute pulmonary edema",
+    adverseKey: ["Respiratory depression"],
+    adverseOther: ["Hypotension", "Sedation"],
+    expected: "Decreased pain, reduced anxiety, improved comfort, reduced dyspnea",
+    nursingTip: "Monitor respirations closely; antidote = NALOXONE; keep crash cart nearby"
+  },
+  {
+    name: "Oxygen Therapy",
+    category: "Other",
+    catClass: "cat-other",
+    icon: "🫧",
+    pharmClass: "Supplemental oxygen",
+    moa: "Increases O₂ delivery to ischemic myocardial tissue",
+    indication: "Hypoxemia (SpO₂ <90-94%) during MI",
+    adverseKey: ["Oxygen toxicity (rare short-term)"],
+    adverseOther: ["Dry nasal mucosa"],
+    expected: "Improved SpO₂ and tissue oxygenation",
+    nursingTip: "Only give if SpO₂ <94%; unnecessary O₂ can cause vasoconstriction"
+  },
+  {
+    name: "Omeprazole",
+    category: "Other",
+    catClass: "cat-other",
+    icon: "🛡️",
+    pharmClass: "Proton pump inhibitor (PPI)",
+    moa: "Suppresses gastric acid secretion by inhibiting proton pumps",
+    indication: "Stress ulcer prophylaxis; GI protection on antiplatelets/anticoagulants",
+    adverseKey: ["Long-term: Hypomagnesemia"],
+    adverseOther: ["Headache", "Diarrhea"],
+    expected: "Reduced GI bleeding risk, decreased gastric acid",
+    nursingTip: "Give 30 min before meals; long-term use → monitor magnesium & B12"
+  },
+  {
+    name: "Alteplase / Tenecteplase",
+    category: "Thrombolytics",
+    catClass: "cat-thrombo",
+    icon: "⚡",
+    pharmClass: "Thrombolytics (tPA)",
+    moa: "Converts plasminogen to plasmin → dissolves fibrin clots",
+    indication: "STEMI when PCI not immediately available",
+    adverseKey: ["Severe bleeding", "Hemorrhagic stroke"],
+    adverseOther: [],
+    expected: "Restoration of coronary blood flow, reduced ST elevation",
+    nursingTip: "Check for contraindications (recent surgery, bleeding); neuro checks q15min; bleeding precautions!"
+  },
+  {
+    name: "Dobutamine (IV)",
+    category: "Inotropes",
+    catClass: "cat-inotrope",
+    icon: "⬆️",
+    pharmClass: "Inotropic agent (β₁-agonist)",
+    moa: "Increases myocardial contractility → ↑ cardiac output",
+    indication: "Acute HF with low cardiac output or cardiogenic shock",
+    adverseKey: ["Tachycardia", "Dysrhythmias"],
+    adverseOther: ["Hypotension or hypertension"],
+    expected: "Improved cardiac output, increased UO, improved perfusion",
+    nursingTip: "Continuous cardiac monitoring; titrate to hemodynamic response; IV only!"
+  },
+  {
+    name: "Digoxin",
+    category: "Inotropes",
+    catClass: "cat-inotrope",
+    icon: "🌿",
+    pharmClass: "Cardiac glycoside",
+    moa: "Increases myocardial contractility; slows AV conduction",
+    indication: "Chronic HF with reduced EF; symptom control",
+    adverseKey: ["Digoxin toxicity (nausea, bradycardia, yellow-green vision)", "Dysrhythmias"],
+    adverseOther: [],
+    expected: "Improved cardiac output, decreased HF symptoms",
+    nursingTip: "Therapeutic range 0.5-2.0; check apical HR × 1 min (hold if <60); hypokalemia ↑ toxicity risk!"
+  },
+  {
+    name: "Diclofenac (HESI Alert!)",
+    category: "Other",
+    catClass: "cat-other",
+    icon: "🚫",
+    pharmClass: "NSAID",
+    moa: "Inhibits prostaglandin synthesis",
+    indication: "Pain/inflammation",
+    adverseKey: ["Fluid retention", "Increased risk of thrombosis", "Worsening HF"],
+    adverseOther: [],
+    expected: "Pain relief",
+    nursingTip: "⚠️ CONTRAINDICATED in HF, ischemic heart disease, PAD, and cerebrovascular disease!"
+  }
+];
+
+// =============================================
+// STATE
+// =============================================
+let mastered = new Set();
+let currentCategory = 'all';
+let searchTerm = '';
+let bestQuiz = null;
+let streak = 0;
+let firstFlip = false;
+let matchWins = 0;
+
+// Load saved state
+try {
+  const saved = localStorage.getItem('perfusion_state');
+  if (saved) {
+    const s = JSON.parse(saved);
+    mastered = new Set(s.mastered || []);
+    bestQuiz = s.bestQuiz ?? null;
+    streak = s.streak || 0;
+    firstFlip = s.firstFlip || false;
+    matchWins = s.matchWins || 0;
+  }
+} catch(e) {}
+
+function saveState() {
+  try {
+    localStorage.setItem('perfusion_state', JSON.stringify({
+      mastered: [...mastered],
+      bestQuiz,
+      streak,
+      firstFlip,
+      matchWins
+    }));
+  } catch(e) {}
+}
+
+// =============================================
+// CATEGORIES
+// =============================================
+const categories = [...new Set(medications.map(m => m.category))];
+
+function buildCatFilters() {
+  const container = document.getElementById('cat-filters');
+  categories.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = 'cat-btn';
+    btn.dataset.cat = cat;
+    btn.textContent = cat;
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentCategory = cat;
+      renderCards();
+      renderTable();
+    });
+    container.appendChild(btn);
+  });
+  // "All" button
+  document.querySelector('.cat-btn[data-cat="all"]').addEventListener('click', () => {
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector('.cat-btn[data-cat="all"]').classList.add('active');
+    currentCategory = 'all';
+    renderCards();
+    renderTable();
+  });
+}
+
+function getFiltered() {
+  return medications.filter(m => {
+    const catMatch = currentCategory === 'all' || m.category === currentCategory;
+    const searchMatch = !searchTerm || 
+      m.name.toLowerCase().includes(searchTerm) ||
+      m.pharmClass.toLowerCase().includes(searchTerm) ||
+      m.category.toLowerCase().includes(searchTerm) ||
+      m.moa.toLowerCase().includes(searchTerm) ||
+      m.indication.toLowerCase().includes(searchTerm) ||
+      m.adverseKey.join(' ').toLowerCase().includes(searchTerm) ||
+      m.adverseOther.join(' ').toLowerCase().includes(searchTerm);
+    return catMatch && searchMatch;
+  });
+}
+
+// =============================================
+// FLIP CARDS
+// =============================================
+function renderCards() {
+  const grid = document.getElementById('cards-grid');
+  grid.innerHTML = '';
+  const filtered = getFiltered();
+  
+  filtered.forEach((med, i) => {
+    const card = document.createElement('div');
+    card.className = `flip-card ${med.catClass}`;
+    card.style.animationDelay = `${i * 0.05}s`;
+    card.classList.add('fade-in');
+    
+    const isMastered = mastered.has(med.name);
+    
+    card.innerHTML = `
+      <div class="flip-card-inner">
+        <div class="flip-front">
+          <button class="mastered-btn ${isMastered ? 'done' : ''}" title="Mark as mastered" data-med="${med.name}">
+            ${isMastered ? '✅' : '☐'}
+          </button>
+          <div class="drug-icon">${med.icon}</div>
+          <div class="drug-name">${med.name}</div>
+          <div class="drug-class">${med.pharmClass}</div>
+          <div class="flip-hint">tap to flip →</div>
+        </div>
+        <div class="flip-back">
+          <button class="mastered-btn ${isMastered ? 'done' : ''}" title="Mark as mastered" data-med="${med.name}">
+            ${isMastered ? '✅' : '☐'}
+          </button>
+          <h3>${med.name}</h3>
+          <div class="info-section">
+            <div class="info-label">⚙️ Mechanism</div>
+            <div class="info-text">${med.moa}</div>
+          </div>
+          <div class="info-section">
+            <div class="info-label">🏥 Indications</div>
+            <div class="info-text">${med.indication}</div>
+          </div>
+          <div class="info-section">
+            <div class="info-label">⚠️ Key Adverse Effects</div>
+            <div class="info-text">${med.adverseKey.map(a => `<span class="danger-tag">${a}</span>`).join(' ')}</div>
+            ${med.adverseOther.length ? `<div class="info-text" style="margin-top:4px">${med.adverseOther.join(' • ')}</div>` : ''}
+          </div>
+          <div class="info-section">
+            <div class="info-label">✅ Expected Response</div>
+            <div class="info-text"><span class="safe-tag">${med.expected}</span></div>
+          </div>
+          <div class="info-section">
+            <div class="info-label">📋 Nursing Tip</div>
+            <div class="info-text" style="color:var(--accent-yellow);font-weight:600;">${med.nursingTip}</div>
+          </div>
+        </div>
+      </div>
+    `;
+    
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('.mastered-btn')) return;
+      card.classList.toggle('flipped');
+      if (!firstFlip) {
+        firstFlip = true;
+        saveState();
+        checkBadges();
+      }
+    });
+    
+    // Mastered buttons
+    card.querySelectorAll('.mastered-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const name = btn.dataset.med;
+        if (mastered.has(name)) {
+          mastered.delete(name);
+        } else {
+          mastered.add(name);
+        }
+        saveState();
+        updateDashboard();
+        checkBadges();
+        // Update both buttons on this card
+        card.querySelectorAll('.mastered-btn').forEach(b => {
+          b.classList.toggle('done', mastered.has(name));
+          b.innerHTML = mastered.has(name) ? '✅' : '☐';
+        });
+      });
+    });
+    
+    grid.appendChild(card);
+  });
+}
+
+// =============================================
+// COMPARISON TABLE
+// =============================================
+function renderTable() {
+  const tbody = document.getElementById('table-body');
+  tbody.innerHTML = '';
+  const filtered = getFiltered();
+  
+  filtered.forEach(med => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="drug-name-cell">${med.icon} ${med.name}</td>
+      <td>${med.pharmClass}</td>
+      <td>${med.moa}</td>
+      <td>${med.indication}</td>
+      <td><span class="highlight-danger">${med.adverseKey.join('; ')}</span>${med.adverseOther.length ? '<br>' + med.adverseOther.join('; ') : ''}</td>
+      <td>${med.expected}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+// =============================================
+// NCLEX-STYLE QUIZ
+// =============================================
+function generateQuizQuestions() {
+  const questions = [];
+  const meds = [...medications];
+  
+  // Type 1: What is the priority adverse effect?
+  meds.forEach(m => {
+    if (m.adverseKey.length > 0) {
+      const wrongAnswers = meds
+        .filter(o => o.name !== m.name && o.adverseKey[0] !== m.adverseKey[0])
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3)
+        .map(o => o.adverseKey[0] || o.adverseOther[0]);
+      
+      if (wrongAnswers.length >= 3) {
+        questions.push({
+          q: `A patient is prescribed ${m.name}. Which adverse effect should the nurse prioritize monitoring for?`,
+          correct: m.adverseKey[0],
+          options: shuffle([m.adverseKey[0], ...wrongAnswers]),
+          explanation: `${m.name} (${m.pharmClass}) — The priority concern is ${m.adverseKey[0]}. Nursing tip: ${m.nursingTip}`
+        });
+      }
+    }
+  });
+  
+  // Type 2: What class does this drug belong to?
+  meds.forEach(m => {
+    const wrongClasses = [...new Set(meds.filter(o => o.pharmClass !== m.pharmClass).map(o => o.pharmClass))]
+      .sort(() => Math.random() - 0.5).slice(0, 3);
+    if (wrongClasses.length >= 3) {
+      questions.push({
+        q: `${m.name} belongs to which pharmacologic class?`,
+        correct: m.pharmClass,
+        options: shuffle([m.pharmClass, ...wrongClasses]),
+        explanation: `${m.name} is a ${m.pharmClass}. ${m.moa}`
+      });
+    }
+  });
+  
+  // Type 3: Which drug for this indication?
+  meds.forEach(m => {
+    const wrongDrugs = meds.filter(o => o.name !== m.name).sort(() => Math.random() - 0.5).slice(0, 3).map(o => o.name);
+    questions.push({
+      q: `A patient needs treatment for: ${m.indication}. Which medication is appropriate?`,
+      correct: m.name,
+      options: shuffle([m.name, ...wrongDrugs]),
+      explanation: `${m.name} (${m.pharmClass}) is indicated for ${m.indication}. MOA: ${m.moa}`
+    });
+  });
+  
+  // Type 4: Mechanism questions
+  meds.forEach(m => {
+    const wrongMOAs = meds.filter(o => o.name !== m.name).sort(() => Math.random() - 0.5).slice(0, 3).map(o => o.moa);
+    if (wrongMOAs.length >= 3) {
+      questions.push({
+        q: `What is the mechanism of action of ${m.name}?`,
+        correct: m.moa,
+        options: shuffle([m.moa, ...wrongMOAs]),
+        explanation: `${m.name} works by: ${m.moa}. This makes it useful for: ${m.indication}`
+      });
+    }
+  });
+  
+  // Type 5: Nursing-specific scenario
+  const nursingScenarios = [
+    { q: "A patient on Furosemide complains of muscle weakness and irregular heartbeat. The nurse suspects:", correct: "Hypokalemia", options: ["Hypokalemia", "Hyperkalemia", "Hypercalcemia", "Hypernatremia"], explanation: "Loop diuretics like Furosemide waste potassium. Muscle weakness and dysrhythmias are classic signs of hypokalemia." },
+    { q: "Before administering Nitroglycerin, the nurse should first check:", correct: "Blood pressure (SBP must be ≥90)", options: ["Blood pressure (SBP must be ≥90)", "Serum potassium level", "Blood glucose level", "Platelet count"], explanation: "NTG causes vasodilation and can drop BP dangerously. Hold if SBP <90 mmHg." },
+    { q: "A patient on Digoxin reports seeing yellow-green halos around lights. The nurse should:", correct: "Hold the dose and notify the provider — signs of toxicity", options: ["Hold the dose and notify the provider — signs of toxicity", "Administer the next dose as scheduled", "Increase fluid intake", "Document and continue monitoring"], explanation: "Yellow-green vision is a classic sign of digoxin toxicity. Therapeutic range: 0.5-2.0 ng/mL." },
+    { q: "A patient on Heparin develops a sudden drop in platelet count. The nurse suspects:", correct: "Heparin-Induced Thrombocytopenia (HIT)", options: ["Heparin-Induced Thrombocytopenia (HIT)", "DIC from overdose", "Allergic reaction", "Normal heparin response"], explanation: "HIT is a dangerous complication. Discontinue heparin immediately and notify the provider. Antidote for bleeding: Protamine Sulfate." },
+    { q: "A patient on ACE inhibitors develops swelling of the tongue and lips. The nurse should FIRST:", correct: "Maintain the airway and call a rapid response", options: ["Maintain the airway and call a rapid response", "Administer diphenhydramine", "Document and continue monitoring", "Check blood pressure"], explanation: "Angioedema is a life-threatening emergency with ACE inhibitors. Airway management is the #1 priority!" },
+    { q: "Which medication should the nurse question if prescribed to a patient with heart failure?", correct: "Diclofenac", options: ["Diclofenac", "Furosemide", "Carvedilol", "Lisinopril"], explanation: "NSAIDs like Diclofenac are CONTRAINDICATED in HF — they cause fluid retention and worsen cardiac function." },
+    { q: "Before administering Metoprolol, the nurse checks the apical pulse and finds it at 54 bpm. The nurse should:", correct: "Hold the medication and notify the provider", options: ["Hold the medication and notify the provider", "Administer the dose as ordered", "Give half the dose", "Recheck in 30 minutes then administer"], explanation: "Beta-blockers should be held if HR <60 bpm due to risk of severe bradycardia." },
+    { q: "A patient receiving Alteplase (tPA) reports a sudden severe headache. The nurse's priority action is:", correct: "Stop the infusion and notify the provider immediately", options: ["Stop the infusion and notify the provider immediately", "Administer acetaminophen for pain", "Continue the infusion and document", "Check vital signs in 15 minutes"], explanation: "Sudden severe headache during tPA could indicate hemorrhagic stroke — stop infusion immediately and perform neuro checks!" },
+  ];
+  
+  questions.push(...nursingScenarios);
+  
+  return shuffle(questions).slice(0, 20);
+}
+
+let quizQuestions = [];
+let quizIndex = 0;
+let quizCorrect = 0;
+
+function startQuiz() {
+  quizQuestions = generateQuizQuestions();
+  quizIndex = 0;
+  quizCorrect = 0;
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  const container = document.getElementById('quiz-container');
+  
+  if (quizIndex >= quizQuestions.length) {
+    const pct = Math.round((quizCorrect / quizQuestions.length) * 100);
+    if (bestQuiz === null || pct > bestQuiz) {
+      bestQuiz = pct;
+      saveState();
+    }
+    
+    let msg = '';
+    let color = '';
+    if (pct === 100) { msg = '🏆 PERFECT SCORE! You are a medication MASTER!'; color = 'var(--accent-yellow)'; }
+    else if (pct >= 80) { msg = '🌟 Excellent! You really know your meds!'; color = 'var(--accent-teal)'; }
+    else if (pct >= 60) { msg = '💪 Good effort! Keep reviewing those tricky ones!'; color = 'var(--accent-blue)'; }
+    else { msg = '📚 Keep studying! You\'ll get there — try the flip cards!'; color = 'var(--accent-pink)'; }
+    
+    container.innerHTML = `
+      <div class="quiz-score pop-in">
+        <div class="score-num" style="color:${color}">${pct}%</div>
+        <div class="score-msg">${msg}</div>
+        <p style="color:var(--text-secondary);margin-top:10px">${quizCorrect} / ${quizQuestions.length} correct</p>
+        <div class="quiz-nav" style="margin-top:24px">
+          <button class="quiz-nav-btn restart" onclick="startQuiz()">🔄 Try Again</button>
+        </div>
+      </div>
+    `;
+    
+    if (pct === 100) { fireworks(); }
+    updateDashboard();
+    checkBadges();
+    return;
+  }
+  
+  const q = quizQuestions[quizIndex];
+  container.innerHTML = `
+    <div class="quiz-header">
+      <h2>🧠 NCLEX-Style Quiz</h2>
+      <div class="quiz-question-num">Question ${quizIndex + 1} of ${quizQuestions.length}</div>
+    </div>
+    <div class="quiz-card fade-in">
+      <div class="quiz-q">${q.q}</div>
+      <div class="quiz-options">
+        ${q.options.map((opt, i) => `
+          <button class="quiz-opt" data-idx="${i}" onclick="handleQuizAnswer(this, ${i})">${opt}</button>
+        `).join('')}
+      </div>
+      <div class="quiz-explanation" id="quiz-explanation">${q.explanation}</div>
+    </div>
+  `;
+}
+
+function handleQuizAnswer(btn, idx) {
+  const q = quizQuestions[quizIndex];
+  const allBtns = document.querySelectorAll('.quiz-opt');
+  const isCorrect = q.options[idx] === q.correct;
+  
+  allBtns.forEach((b, i) => {
+    b.classList.add('disabled');
+    if (q.options[i] === q.correct) b.classList.add('correct');
+  });
+  
+  if (isCorrect) {
+    quizCorrect++;
+    streak++;
+    btn.classList.add('correct');
+  } else {
+    btn.classList.add('wrong');
+    streak = 0;
+  }
+  saveState();
+  updateDashboard();
+  
+  document.getElementById('quiz-explanation').classList.add('show');
+  
+  // Auto-advance after delay
+  setTimeout(() => {
+    quizIndex++;
+    renderQuizQuestion();
+  }, 3000);
+}
+
+// =============================================
+// MATCHING GAME
+// =============================================
+let matchPairs = [];
+let matchSelected = null;
+let matchedCount = 0;
+
+function startMatchGame() {
+  const container = document.getElementById('match-game');
+  const gameMeds = shuffle([...medications]).slice(0, 6);
+  matchPairs = gameMeds.map(m => ({ name: m.name, clue: m.adverseKey[0] || m.pharmClass }));
+  matchSelected = null;
+  matchedCount = 0;
+  
+  const leftItems = shuffle([...matchPairs]);
+  const rightItems = shuffle([...matchPairs]);
+  
+  container.innerHTML = `
+    <div class="match-header">
+      <h2>🎮 Match: Drug → Key Adverse Effect</h2>
+      <p style="color:var(--text-secondary);font-size:0.9rem;margin-top:6px">Click a drug on the left, then its matching adverse effect on the right!</p>
+      <div class="match-score-bar">
+        <span class="match-score-display" id="match-progress">Matched: 0 / ${matchPairs.length}</span>
+      </div>
+    </div>
+    <div class="match-columns">
+      <div class="match-col">
+        <h3>💊 Medication</h3>
+        ${leftItems.map((p, i) => `<div class="match-item match-left" data-name="${p.name}" data-clue="${p.clue}" onclick="handleMatch(this, 'left')">${p.name}</div>`).join('')}
+      </div>
+      <div class="match-col">
+        <h3>⚠️ Key Adverse Effect</h3>
+        ${rightItems.map((p, i) => `<div class="match-item match-right" data-name="${p.name}" data-clue="${p.clue}" onclick="handleMatch(this, 'right')">${p.clue}</div>`).join('')}
+      </div>
+    </div>
+    <div class="quiz-nav" style="margin-top:20px">
+      <button class="quiz-nav-btn" onclick="startMatchGame()">🔄 New Round</button>
+    </div>
+  `;
+}
+
+function handleMatch(el, side) {
+  if (el.classList.contains('matched')) return;
+  
+  if (!matchSelected) {
+    matchSelected = { el, side, name: el.dataset.name, clue: el.dataset.clue };
+    el.classList.add('selected');
+  } else {
+    if (matchSelected.side === side) {
+      matchSelected.el.classList.remove('selected');
+      matchSelected = { el, side, name: el.dataset.name, clue: el.dataset.clue };
+      el.classList.add('selected');
+      return;
+    }
+    
+    // Check match
+    const isMatch = matchSelected.name === el.dataset.name;
+    
+    if (isMatch) {
+      matchSelected.el.classList.remove('selected');
+      matchSelected.el.classList.add('matched');
+      el.classList.add('matched');
+      matchedCount++;
+      document.getElementById('match-progress').textContent = `Matched: ${matchedCount} / ${matchPairs.length}`;
+      
+      if (matchedCount === matchPairs.length) {
+        matchWins++;
+        saveState();
+        checkBadges();
+        setTimeout(() => {
+          fireworks();
+          alert('🎉 All matched! Great job!');
+        }, 300);
+      }
+    } else {
+      el.classList.add('wrong-flash');
+      matchSelected.el.classList.add('wrong-flash');
+      const prevSelected = matchSelected.el;
+      setTimeout(() => {
+        el.classList.remove('wrong-flash');
+        prevSelected.classList.remove('wrong-flash');
+        prevSelected.classList.remove('selected');
+      }, 500);
+    }
+    matchSelected = null;
+  }
+}
+
+// =============================================
+// CHEAT SHEET
+// =============================================
+function renderCheatSheet() {
+  const grid = document.getElementById('cheat-grid');
+  
+  const cheats = [
+    {
+      title: "🔥 Potassium Rules",
+      color: "var(--accent-pink)",
+      rules: [
+        "<strong class='pink'>Loop & Thiazide diuretics</strong> = waste K⁺ → <strong>HYPOkalemia</strong>",
+        "<strong class='teal'>Potassium-sparing (Spironolactone)</strong> = keep K⁺ → <strong>HYPERkalemia</strong>",
+        "<strong class='pink'>ACE inhibitors & ARBs</strong> also cause <strong>HYPERkalemia</strong>",
+        "Never combine K⁺-sparing diuretics with ACE/ARBs without close monitoring!"
+      ]
+    },
+    {
+      title: "💊 The \"-pril\" and \"-sartan\" Family",
+      color: "var(--accent-blue)",
+      rules: [
+        "<strong>ACE inhibitors (-pril)</strong>: Lisinopril, Enalapril, Captopril",
+        "Remember: <strong class='pink'>A-C-E = Angioedema, Cough, Elevated K⁺</strong>",
+        "<strong>ARBs (-sartan)</strong>: Valsartan, Losartan",
+        "ARBs = \"ACE without the cough\" — switch if patient develops dry cough"
+      ]
+    },
+    {
+      title: "❤️ Beta Blocker Essentials",
+      color: "var(--accent-orange)",
+      rules: [
+        "End in <strong>\"-olol\"</strong>: Metoprolol, Atenolol, Labetalol, Carvedilol",
+        "<strong class='pink'>Hold if HR <60 or SBP <100</strong>",
+        "<strong class='pink'>NEVER stop abruptly</strong> → rebound tachycardia/hypertension",
+        "Non-selective agents → bronchoconstriction risk (avoid in asthma)"
+      ]
+    },
+    {
+      title: "🧬 Anticoagulant vs Antiplatelet",
+      color: "var(--accent-cyan)",
+      rules: [
+        "<strong>Antiplatelets</strong> (Aspirin, Clopidogrel): prevent platelet clumping",
+        "<strong>Anticoagulants</strong> (Heparin): prevent clotting cascade",
+        "<strong>Thrombolytics</strong> (Alteplase): dissolve existing clots",
+        "Heparin antidote = <strong class='teal'>Protamine Sulfate</strong>; Monitor aPTT"
+      ]
+    },
+    {
+      title: "⚡ MONA for MI",
+      color: "var(--accent-yellow)",
+      rules: [
+        "<strong>M</strong> = Morphine (pain, anxiety, ↓ preload)",
+        "<strong>O</strong> = Oxygen (only if SpO₂ <94%)",
+        "<strong>N</strong> = Nitroglycerin (3 doses SL q5min, hold if SBP <90)",
+        "<strong>A</strong> = Aspirin (give immediately — chew 325mg)"
+      ]
+    },
+    {
+      title: "🚫 HESI High-Yield Alert",
+      color: "var(--accent-red)",
+      rules: [
+        "<strong class='pink'>NSAIDs (Diclofenac) are CONTRAINDICATED in HF</strong>",
+        "Causes fluid retention & worsens cardiac function",
+        "Also contraindicated in: ischemic heart disease, PAD, CVD",
+        "Always question NSAID orders in cardiac patients!"
+      ]
+    },
+    {
+      title: "🌿 Digoxin Safety",
+      color: "var(--accent-teal)",
+      rules: [
+        "Therapeutic range: <strong>0.5-2.0 ng/mL</strong>",
+        "Check <strong>apical HR × 1 full minute</strong>; hold if <60 bpm",
+        "Toxicity signs: <strong class='pink'>nausea, bradycardia, yellow-green vision</strong>",
+        "<strong class='pink'>Hypokalemia INCREASES digoxin toxicity risk</strong>"
+      ]
+    },
+    {
+      title: "💧 Diuretic Comparison",
+      color: "var(--accent-blue)",
+      rules: [
+        "<strong>Thiazide (HCTZ)</strong>: mild, first-line HTN, distal tubule",
+        "<strong>Loop (Furosemide/Bumetanide)</strong>: powerful, HF/edema, loop of Henle",
+        "<strong>K⁺-sparing (Spironolactone)</strong>: mild, retains K⁺, blocks aldosterone",
+        "Loop diuretics → <strong class='pink'>ototoxicity with rapid IV push</strong>"
+      ]
+    },
+    {
+      title: "🧱 Calcium Channel Blockers",
+      color: "var(--accent-orange)",
+      rules: [
+        "<strong>Dihydropyridines (-dipine)</strong>: Amlodipine, Nifedipine → <strong>vessels</strong>",
+        "<strong>Non-dihydropyridines</strong>: Verapamil, Diltiazem → <strong>heart + vessels</strong>",
+        "Verapamil/Diltiazem cause <strong class='pink'>bradycardia</strong>",
+        "Amlodipine → <strong>peripheral edema</strong> (not HF-related!)"
+      ]
+    }
+  ];
+  
+  grid.innerHTML = '';
+  cheats.forEach((cheat, i) => {
+    const card = document.createElement('div');
+    card.className = 'cheat-card fade-in';
+    card.style.animationDelay = `${i * 0.08}s`;
+    card.innerHTML = `
+      <h3 style="color:${cheat.color}">${cheat.title}</h3>
+      ${cheat.rules.map(r => `<div class="cheat-rule">→ ${r}</div>`).join('')}
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// =============================================
+// DASHBOARD & BADGES
+// =============================================
+function updateDashboard() {
+  document.getElementById('total-meds').textContent = medications.length;
+  document.getElementById('mastered-count').textContent = mastered.size;
+  document.getElementById('quiz-best').textContent = bestQuiz !== null ? bestQuiz + '%' : '—';
+  document.getElementById('streak-count').textContent = streak;
+  
+  const pct = Math.round((mastered.size / medications.length) * 100);
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = `${pct}% Complete — ${mastered.size} of ${medications.length} mastered`;
+}
+
+function checkBadges() {
+  if (firstFlip) document.getElementById('badge-first').classList.add('earned');
+  if (mastered.size >= 5) document.getElementById('badge-5mastered').classList.add('earned');
+  if (mastered.size >= 10) document.getElementById('badge-10mastered').classList.add('earned');
+  if (mastered.size >= medications.length) document.getElementById('badge-allmastered').classList.add('earned');
+  if (bestQuiz !== null && bestQuiz >= 80) document.getElementById('badge-quiz80').classList.add('earned');
+  if (bestQuiz === 100) document.getElementById('badge-quizperfect').classList.add('earned');
+  if (matchWins >= 1) document.getElementById('badge-matcher').classList.add('earned');
+}
+
+// =============================================
+// NAV & SEARCH
+// =============================================
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(`view-${tab.dataset.view}`).classList.add('active');
+    
+    if (tab.dataset.view === 'quiz') startQuiz();
+    if (tab.dataset.view === 'match') startMatchGame();
+    if (tab.dataset.view === 'cheat') renderCheatSheet();
+  });
+});
+
+document.getElementById('search-input').addEventListener('input', (e) => {
+  searchTerm = e.target.value.toLowerCase().trim();
+  renderCards();
+  renderTable();
+});
+
+// =============================================
+// UTILITIES
+// =============================================
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function fireworks() {
+  const colors = ['#ff6e96', '#7f5af0', '#2cb67d', '#ff8906', '#ffd803', '#00eeff'];
+  for (let i = 0; i < 40; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + 'vw';
+    piece.style.top = Math.random() * 50 + 50 + 'vh';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animation = `confetti ${1 + Math.random()}s ease-out forwards`;
+    piece.style.animationDelay = Math.random() * 0.3 + 's';
+    document.body.appendChild(piece);
+    setTimeout(() => piece.remove(), 2000);
+  }
+}
+
+// =============================================
+// INIT
+// =============================================
+buildCatFilters();
+renderCards();
+renderTable();
+renderCheatSheet();
+updateDashboard();
+checkBadges();
+</script>
+</body>
+</html>
